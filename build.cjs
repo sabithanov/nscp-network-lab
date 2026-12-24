@@ -7,9 +7,9 @@ for(const [dir,family,weight,file] of [['@fontsource-variable/manrope','Manrope'
  const root='node_modules/'+dir+'/';licenses+='\n\n'+read(root+'LICENSE');
  for(const lang of ['latin','cyrillic'])fonts+=`@font-face{font-family:${family};font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${base(root+'files/'+file.replace('#',lang)+'.woff2')}) format("woff2");unicode-range:${lang==='latin'?'U+0000-024F,U+2000-206F,U+20AC,U+2116,U+2190-21FF':'U+0400-052F'}}\n`
 }
-const scripts=['model','art','cli','ui','tasks','import','actions'].map(p=>read('src/'+p+'.js')).join('\n');
+const scripts=['model','network','router-cli','art','gear','cli','ui','tasks','network-ui','labs','import','actions'].map(p=>read('src/'+p+'.js')).join('\n');
 new Function(scripts);
-let result=read('src/index.html').replace('/*STYLE*/',()=>fonts+['base','detail','responsive'].map(n=>read('src/'+n+'.css')).join('\n')).replace('/*SCRIPT*/',()=>`'use strict';\nconst icons=${JSON.stringify(icons)};\n${scripts}\n`).replace('<!--LICENSE-->',()=>'<!--\n'+licenses.replaceAll('--','—')+'\n-->');
+let result=read('src/index.html').replace('/*STYLE*/',()=>fonts+['base','detail','responsive','network'].map(n=>read('src/'+n+'.css')).join('\n')).replace('/*SCRIPT*/',()=>`'use strict';\nconst icons=${JSON.stringify(icons)};\n${scripts}\n`).replace('<!--LICENSE-->',()=>'<!--\n'+licenses.replaceAll('--','—')+'\n-->');
 fs.mkdirSync('docs',{recursive:true});
 fs.writeFileSync('docs/index.html',result);
 fs.writeFileSync('docs/.nojekyll','');

@@ -19,23 +19,23 @@ function parseScheme(xml,title){
  const readMask=m=>{if(!/^\d+(\.\d+){3}$/.test(m)||m.split('.').some(b=>+b>255))return 0;const b=m.split('.').map(n=>(+n).toString(2).padStart(8,'0')).join('');return /^1+0+$/.test(b)?b.indexOf('0'):0};
  for(const [i,el] of list.entries()){
   const att=k=>el.getAttribute(k)||'',type=hw?att('model'):get(el,'ENGINE > TYPE')+' '+(el.querySelector('TYPE')?.getAttribute('model')||'');
-  const kind=/switch|^s\d{3}|2960|3560/i.test(type)?'sw':/laptop/i.test(type)?'book':/server/i.test(type)?'srv':/\bpc|^pc/i.test(type)?'pc':'';
+  const kind=/^(AC\d|WLC)|wireless.?controller|9800/i.test(type)?'ac':/^(fit.?ap|ap\d|access.?point)|airengine|9115/i.test(type)?'ap':/router|^ar\d|^isr/i.test(type)?'rt':/switch|^s\d{3}|2960|3560/i.test(type)?'sw':/laptop/i.test(type)?'book':/server/i.test(type)?'srv':/\bpc|^pc/i.test(type)?'pc':'';
   const raw=hw?att('name'):get(el,'ENGINE > NAME')||get(el,'LOGICAL > DEVICENAME');
   if(!kind){warnings.push('Пропущено устройство '+raw+' ('+type+')');continue}
   let name=(raw||kind+i).replace(/[^\p{L}\d._-]/gu,'_').slice(0,26);let suffix=0;while(names.has(name))name=name.slice(0,22)+'_'+l.seq+'_'+(++suffix);
   if(name!==raw)warnings.push('Имя '+raw+' заменено на '+name);
   names.add(name);
   const x=+(hw?att('cx'):get(el,'LOGICAL > X')),y=+(hw?att('cy'):get(el,'LOGICAL > Y'));
-  const d=node(l.seq++,kind,name,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0,/48|52/.test(type)?48:24);
-  if(sw(d))warnings.push(name+' · '+type+' → '+model(d,v));
+  const d=node(l.seq++,kind,name,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0,kind==='rt'?(/4321|6121/.test(type)?2:3):/48|52/.test(type)?48:24,'',v);
+  if(managed(d))warnings.push(name+' · '+type+' → '+model(d,v));
   else{
    const settings=att('settings'),ip=hw?settings.match(/-simpc_ip\s+([\d.]+)/)?.[1]:get(el,'PORT > IP'),mask=hw?settings.match(/-simpc_mask\s+([\d.]+)/)?.[1]:get(el,'PORT > SUBNET');
-   if(ip&&validIP(ip,readMask(mask))){d.ip=ip;d.bits=readMask(mask)}else warnings.push(name+' · адрес или маска пропущены')
+   if(ip&&validIP(ip,readMask(mask))){d.ip=ip;d.bits=readMask(mask);const gw=hw?settings.match(/-simpc_gateway\s+([\d.]+)/)?.[1]:get(el,'GATEWAY');if(isUnicast(gw))d.gw=gw}else warnings.push(name+' · адрес или маска пропущены')
   }
   l.nodes.push(d);
   for(const key of (hw?[att('id')]:[get(el,'SAVE_REF_ID'),get(el,'LOGICAL > MEM_ADDR'),get(el,'LOGICAL > DEV_ADDR'),raw]).filter(Boolean))by.set(key,d)
  }
- if(!l.nodes.length)throw Error('В файле нет поддерживаемых коммутаторов и ПК.');
+ if(!l.nodes.length)throw Error('В файле нет поддерживаемых устройств.');
  const layout=axis=>[...new Set(l.nodes.map(d=>d[axis]))].sort((a,b)=>a-b);
  let xs=layout('x'),ys=layout('y');
  for(const [i,d] of l.nodes.entries()){
@@ -53,16 +53,17 @@ function parseScheme(xml,title){
    const text=hw?pair?.getAttribute(j?'tarIndex':'srcIndex'):pp[j];
    if(!text)return NaN;
    if(/console|rs.?232/i.test(kind+text))return -1;
+   if(router(d))return hw?Number(text)+1:Number(text.match(/(\d+)$/)?.[1])+1;
    if(!sw(d))return 0;
    if(hw)return Number(text)+1;
    const n=Number(text.match(/(\d+)$/)?.[1]);return /fiber|fibre/i.test(kind)&&n<=4?d.n+n:n
   };
   const p=socket(a,0),q=socket(b,1);
-  if(!a||!b||a===b||!ports(a).includes(p)||!ports(b).includes(q)||ptype(a,p)!==ptype(b,q)||p===-1&&sw(a)===sw(b)||l.edges.some(e=>hit(e,a.id,p)||hit(e,b.id,q))){warnings.push('Линия '+(i+1)+' пропущена. Проверьте узлы и порты.');continue}
-  l.edges.push({a:a.id,p,b:b.id,q,k:ptype(a,p)})
+  if(!a||!b||a===b||!ports(a).includes(p)||!ports(b).includes(q)||ptype(a,p,v)!==ptype(b,q,v)||p===-1&&managed(a)===managed(b)||l.edges.some(e=>hit(e,a.id,p)||hit(e,b.id,q))){warnings.push('Линия '+(i+1)+' пропущена. Проверьте узлы и порты.');continue}
+  l.edges.push({a:a.id,p,b:b.id,q,k:ptype(a,p,v)})
  }
- warnings.unshift('Сверьте номера и типы портов. '+(hw?'Использована нумерация интерфейсов по индексу с нуля.':'Номер Ethernet взят из конца имени интерфейса.')+' Конфигурации коммутаторов, VLAN, графика и задания не переносились.');
- return {lab:validate(l),initial:cp(l),vendor:v,warnings}
+ warnings.unshift('Сверьте номера и типы портов. '+(hw?'Использована нумерация интерфейсов по индексу с нуля.':'Номер Ethernet взят из конца имени интерфейса.')+' Конфигурации сетевых устройств, VLAN, графика и задания не переносились.');
+ return {lab:validate(l,v),initial:cp(l),vendor:v,warnings}
 }
 async function importFile(file){
  if(!file)return;
@@ -72,7 +73,7 @@ async function importFile(file){
   const bytes=new Uint8Array(await file.arrayBuffer()),str=new TextDecoder(bytes[0]===255||bytes[1]===0?'utf-16le':bytes[0]===254?'utf-16be':'utf-8').decode(bytes).trim();
   if(str.startsWith('{')){
    const s=JSON.parse(str);if(s.format!=='NSCP-1'||!['c','h'].includes(s.vendor))throw Error('Неизвестный формат проекта NSCP.');
-   incoming={lab:validate(s.lab),initial:validate(s.initial),vendor:s.vendor,warnings:[]}
+   incoming={lab:validate(s.lab,s.vendor),initial:validate(s.initial,s.vendor),vendor:s.vendor,warnings:[]}
   }else if(str.startsWith('<'))incoming=parseScheme(str,file.name.replace(/\.[^.]+$/,'')||'Импорт');
   else throw Error('Это двоичный или неизвестный формат. Для Cisco нужен доступный XML со схемой NETWORK, для eNSP — текстовый .topo.');
   const {lab:l,vendor:v,warnings}=incoming;

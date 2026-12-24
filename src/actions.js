@@ -1,10 +1,10 @@
 function switchProject(v,l,start){
- if(lab)persist();vendor=v;lab=l;initial=start||cp(lab);past=[];future=[];sessions={};termId=sel=pending=null;mode='map';tool='select';expanded=-1;showWires=true;closeModal();closeSide();render();fit()
+ $('#toast').classList.remove('on');if(lab)persist();vendor=v;lab=l;initial=start||cp(lab);past=[];future=[];sessions={};termId=sel=pending=null;mode='map';tool='select';expanded=-1;showWires=true;closeModal();closeSide();render();fit()
 }
 function projectMenu(){
  const line=(id,ic,title,sub)=>`<button data-act="${id}" class="menuitem">${I(ic,22)}<span><b>${title}</b><small>${sub}</small></span></button>`;
  modal('Проект · '+vendors[vendor],`<div class="rename">${field('Название топологии',input('projname',lab.title,90))+btn('rename','Check','Переименовать','','primary')}</div>
- ${line('new','FilePlus2','Новая топология','Начать с пустого поля')+line('demo','GraduationCap','Офисная сеть','Открыть учебный пример с двумя VLAN')+line('import','Upload','Импорт топологии','NSCP, XML Packet Tracer или .topo eNSP')+line('save','Download','Скачать проект','Текущая попытка и стартовое состояние')+line('student','ClipboardCheck','Скачать задание','Только стартовое состояние с критериями')}<div id="error"></div>`)
+ ${line('new','FilePlus2','Новая топология','Начать с пустого поля')+line('labs','BookOpen','Лабораторные','Маршрутизация, DHCP, Wi-Fi и провайдер')+line('demo','GraduationCap','Офисная сеть','Открыть учебный пример с двумя VLAN')+line('import','Upload','Импорт топологии','NSCP, XML Packet Tracer или .topo eNSP')+line('save','Download','Скачать проект','Текущая попытка и стартовое состояние')+line('student','ClipboardCheck','Скачать задание','Только стартовое состояние с критериями')}<div id="error"></div>`)
 }
 let confirmAction=null;
 function ask(title,txt,fn,ok='Продолжить',backup=false){
@@ -13,7 +13,7 @@ function ask(title,txt,fn,ok='Продолжить',backup=false){
 }
 function addDevice(kind,n,x,y){
  if(lab.nodes.length>=100)return notify('В этой версии до 100 устройств на схеме.');
- remember();let prefix={pc:'PC',book:'Laptop',srv:'Server',sw:'SW'}[kind],i=1;
+ remember();let prefix={pc:'PC',book:'Laptop',srv:'Server',sw:'SW',rt:'R',isp:'ISP',ac:vendor==='c'?'WLC':'AC',ap:'AP'}[kind],i=1;
  while(lab.nodes.some(d=>d.name===prefix+i))i++;
  if(!Number.isFinite(x)){
   x=focusX-pan.x/scale;y=focusY-pan.y/scale;
@@ -29,17 +29,19 @@ let configuring;
 function showDevice(d,portsOnly=false){
  if(!d)return;
  sel=configuring=d.id;
+ if(router(d)&&!portsOnly)return routerWindow(d);
  const options=ports(d).filter(p=>!portsOnly||ptype(d,p)===tool);
  const jackList=options.map(p=>{
   const edge=edgeAt(d.id,p),c=pcfg(d,p);
-  const info=edge?'↔ '+other(edge,d.id)[0].name+' '+port(...other(edge,d.id)):p===-1?'COM':p===0?'RJ-45':(p>d.n?'SFP':'RJ-45')+' · '+(!c.up?'Down':c.mode==='access'?'VLAN '+c.vlan:'Trunk');
+  const info=edge?'↔ '+other(edge,d.id)[0].name+' '+port(...other(edge,d.id)):p===-1?'COM':p===0?'RJ-45':router(d)?(ptype(d,p)==='fo'?'SFP':'RJ-45')+' · '+(c.ip||'Без IP'):(p>d.n?'SFP':'RJ-45')+' · '+(!c.up?'Down':c.mode==='access'?'VLAN '+c.vlan:'Trunk');
   return `<button data-jack="${d.id},${p}" class="portchoice"><i class="status ${!edge?'off':!enabled(edge)?'bad':''}"></i><b>${port(d,p)}</b><small>${esc(info)}</small></button>`
  }).join('');
- modal(d.name+' · '+model(d),`${portsOnly?'<p>Выберите порт для кабеля «'+cables[tool]+'».</p>':`<div class="devicehero">${art(d)}<div>${btn('terminal','SquareTerminal','Открыть консоль','Консоль','border')} ${btn('delete','Trash2','Удалить устройство','','danger')}</div></div><div class="fields">${field('Имя устройства',input('devname',d.name),sw(d))}${sw(d)?'':field('IPv4 / префикс',input('address',d.ip?d.ip+'/'+d.bits:'',18,'placeholder="192.168.1.10/24"'))}</div><div id="error"></div><h3>Интерфейсы</h3>`}
- <div class="portgrid">${jackList||'<p>Нет подходящих портов.</p>'}</div>`,portsOnly?secondary:secondary+primary('applydev','Применить','Check'),'broad')
+ modal(d.name+' · '+model(d),`${portsOnly?'<p>Выберите порт для кабеля «'+cables[tool]+'».</p>':`<div class="devicehero">${art(d)}<div>${btn('terminal','SquareTerminal','Открыть консоль','Консоль','border')} ${btn('delete','Trash2','Удалить устройство','','danger')}</div></div><div class="fields">${deviceSettings(d)}</div><div id="error"></div><h3>Интерфейсы</h3>`}
+ <div class="portgrid">${jackList||'<p>Нет подходящих портов.</p>'}</div>`,portsOnly?secondary:secondary+primary('applydev','Применить','Check'),'broad');syncSettings()
 }
 function applyDevice(){
  const d=device(configuring),name=val('devname'),addr=val('address'),[ip,prefix='24',...extra]=addr.split('/'),bits=+prefix;
+ if(!sw(d))return updateHost(d,name);
  if(!validName(name,d))return error('Укажите уникальное имя без пробелов.');
  if(addr&&(!validIP(ip,bits)||extra.length))return error('Проверьте адрес и длину префикса от 1 до 30.');
  remember();d.name=name;if(!sw(d)){d.ip=ip;d.bits=bits}
@@ -56,22 +58,22 @@ let inspectedEdge;
 function inspectEdge(i){
  const e=lab.edges[i];if(!e)return;
  inspectedEdge=i;
- const a=device(e.a),b=device(e.b),cli=e.k==='co'?(sw(a)?a:b):null;
+ const a=device(e.a),b=device(e.b),cli=e.k==='co'?(managed(a)?a:b):null;
  modal(cables[e.k],`<div class="wireinfo">${plug(e.k)} <b>${esc(a.name)} · ${port(a,e.p)}</b> ↔ <b>${esc(b.name)} · ${port(b,e.q)}</b></div><p>${enabled(e)?'Физическое соединение активно.':'Проверьте, включены ли оба порта.'}</p>`,btn('cut','Unplug','Отсоединить кабель','Отсоединить','danger')+(cli?`<button class="btn primary" data-cli="${cli.id}">${I('SquareTerminal')} Консоль</button>`:secondary))
 }
 function pickPort(id,p){
  const d=device(id);if(!d)return;const k=ptype(d,p),existing=edgeAt(id,p);
  if(existing){if(pending)return notify('Порт занят. Выберите свободный разъём.');return inspectEdge(lab.edges.indexOf(existing))}
- if(!pending&&p===-1&&sw(d)&&tool!=='co'){
+ if(!pending&&p===-1&&managed(d)&&tool!=='co'){
   modal('Консоль '+d.name,'<p>Откройте встроенный терминал или выберите консольный кабель и подключите его к порту RS-232 компьютера.</p>',btn('startco','Cable','Подключить кабель','Кабель','border',`data-id="${id}"`)+`<button class="btn primary" data-cli="${id}">${I('SquareTerminal')} Открыть CLI</button>`);return
  }
  if(cables[tool]&&tool!==k)return notify('Кабель несовместим. Нужен другой тип порта.');
  if(!pending){pending={id,p};tool=k;sel=id;closeModal();showWires=true;closeSide();render();return}
  if(pending.id===id&&pending.p===p){cancelWire();return}
- if(pending.id===id||k==='co'&&sw(device(pending.id))===sw(d))return notify('Выберите совместимый порт другого устройства.');
+ if(pending.id===id||k==='co'&&managed(device(pending.id))===managed(d))return notify('Выберите совместимый порт другого устройства.');
  if(edgeAt(pending.id,pending.p))return cancelWire();
  remember();const e={a:pending.id,p:pending.p,b:id,q:p,k};lab.edges.push(e);cancelWire();
- if(k==='co')openTerm(sw(d)?id:e.a);else notify('Соединено · '+device(e.a).name+' ↔ '+d.name)
+ if(k==='co')openTerm(managed(d)?id:e.a);else notify('Соединено · '+device(e.a).name+' ↔ '+d.name)
 }
 function cancelWire(){
  pending=null;tool='select';sel=null;closeModal();render()
@@ -81,7 +83,7 @@ function helpModal(){
  <b>2. Подключите порты</b><p>Выберите кабель и два устройства или нажмите два разъёма в физическом виде. Синий кабель соединяет RJ-45, оранжевый — SFP. Для консоли соедините RS-232 компьютера с Console. Esc отменяет подключение.</p>
  <b>3. Настройте сеть</b><p>Клик по узлу открывает параметры, двойной клик — CLI. Введите ? для справки. На ПК доступен ping. Колесо меняет масштаб, свободное поле можно перетаскивать.</p>
  <b>4. Создайте лабораторную</b><p>Добавьте этапы в конструкторе, назначьте баллы и сохраните старт. В меню папки скачайте задание. Ученик откроет его через импорт.</p>
- <b>Границы симуляции</b><p>Реализована часть команд IOS и VRP, прямые соединения и упрощённая коммутация L2. Проверка связи моделируется в общей IPv4-подсети. Нет маршрутизации, STP и полной эмуляции ОС. Панели схематические. Автосохранение хранит по одной работе на производителя в этом браузере.</p></div>`,primary('close','Понятно'))
+ <b>Границы симуляции</b><p>В «Лабораторных» доступны маршрутизация, OSPFv2 внутри одной области, DHCP и Wi-Fi. Нажмите маршрутизатор для настройки портов, маршрутов и пулов. Радиосеть работает в сегменте точки доступа, без расчёта покрытия. Провайдер моделируется локально. Поддерживается часть команд IOS и VRP. Панели учебные, без эмуляции ОС. Автосохранение хранит по одной работе на производителя в этом браузере.</p></div>`,primary('close','Понятно'))
 }
 let drag=null,clickTimer;
 const position=e=>{
@@ -96,6 +98,8 @@ function panel(which){
  else{document.body.classList.toggle('no'+which);transform()}
 }
 const act={
+ applyrouter:applyRouter,addr:()=>$('#staticlist').insertAdjacentHTML('beforeend',staticRow()),addpool:()=>$('#poollist').insertAdjacentHTML('beforeend',poolRow()),rmrow:el=>el.closest('.rstatic,.rpool').remove(),
+ ping:testConnection,runping:runPing,labs:labMenu,branch:()=>openLesson('branch'),wifi:()=>openLesson('wifi'),
  map:()=>switchMode('map'),physical:()=>switchMode('physical'),project:projectMenu,help:helpModal,close:closeModal,
  left:()=>panel('left'),right:()=>panel('right'),
  save:()=>{download();closeModal()},backupcurrent:()=>download(),backup:()=>download(false,incoming?.vendor),
@@ -134,7 +138,7 @@ document.addEventListener('click',e=>{
 });
 $('#palette').addEventListener('dragstart',e=>{const item=e.target.closest('[data-add]');if(item)e.dataTransfer.setData('application/x-nscp',item.dataset.add)});
 $('#canvas').ondragover=e=>e.preventDefault();
-$('#canvas').ondrop=e=>{e.preventDefault();const str=e.dataTransfer.getData('application/x-nscp');if(!/^(sw,(24|48)|(pc|srv|book),0)$/.test(str))return;const [k,n]=str.split(',');addDevice(k,+n,...(mode==='map'?position(e):[]))};
+$('#canvas').ondrop=e=>{e.preventDefault();const str=e.dataTransfer.getData('application/x-nscp');if(!/^(sw,(24|48)|rt,[23]|(pc|srv|book|isp|ac|ap),0)$/.test(str))return;const [k,n]=str.split(',');addDevice(k,+n,...(mode==='map'?position(e):[]))};
 $('#canvas').addEventListener('wheel',e=>{if(e.target.closest('#term'))return;e.preventDefault();changeZoom(e.deltaY>0?.92:1.087)},{passive:false});
 let lastClick={};
 $('#canvas').addEventListener('pointerdown',e=>{

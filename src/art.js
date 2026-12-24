@@ -2,6 +2,7 @@ const logo=`<svg width="35" height="35" viewBox="0 0 36 36" fill="none"><rect wi
 const brand=v=>v==='c'?`<svg width="31" height="20" viewBox="0 0 40 24" stroke="#008abd" stroke-width="2.5" stroke-linecap="round">${[3,9,17,9,3,9,17,9,3].map((h,i)=>`<path d="M${2+i*4.5} ${13-h*.6}v${h}"/>`).join('')}</svg>`:`<svg width="23" height="20" viewBox="0 0 30 24" fill="#df2438">${range(8).map(i=>`<path transform="rotate(${(i-4.5)*21},15,21)" d="M15 19Q10 7 15 3Q20 8 15 19Z"/>`).join('')}</svg>`;
 let uid=0;
 function art(d){
+ if(router(d)||ap(d)||ctrl(d))return gearArt(d);
  const id='a'+uid++,hw=vendor==='h',deep=hw?'#6d8191':'#172e55';
  const grad=(n,arr,dir='0%')=>`<linearGradient id="${id+n}" x2="${dir}" y2="100%">${arr.map((x,i)=>`<stop offset="${i*100/(arr.length-1)}%" stop-color="${x}"/>`).join('')}</linearGradient>`;
  const defs=grad('top',hw?['#f8fdff','#bccadd','#e6eff8']:['#7896bc','#395581','#637fa8'],'95%')+grad('front',hw?['#fafcff','#c3d1dc','#a7b8c8']:['#425e80','#293f61','#1b304f'])+grad('pc',['#687c98','#294461','#10223c'],'80%')+grad('screen',['#63d9ff','#137bfd','#423adf'],'65%')+grad('silver',['#bccfe6','#8399b7','#e4eaf4'],'90%');
@@ -39,6 +40,7 @@ function plug(k){
 }
 const at=(x,y)=>`left:${x}px;top:${y}px;`;
 const dims=(d,p)=>{
+ if(router(d)||ctrl(d))return gearDims(d,p);
  if(!sw(d))return [p<0?143:55,71,39,29];
  if(p<0)return [140,70,35,27];
  const fo=p>d.n,j=fo?p-d.n-1:p-1,step=d.n===24?39:20;
@@ -47,18 +49,18 @@ const dims=(d,p)=>{
 let rackHeight=0;
 function rack(){
  let data={},y=0,rows='',paths='',pins={},nodes=lab.nodes;
- const panels=[...nodes.filter(sw),...nodes.filter(d=>!sw(d))];
+ const panels=[...nodes.filter(chassis),...nodes.filter(d=>!chassis(d))];
  function socket(d,p,left,top){
   const [x,y,w,h]=dims(d,p),k=ptype(d,p),e=edgeAt(d.id,p),lit=enabled(e),name=port(d,p);
   pins[d.id+'-'+p]=[x+left,y+top,w,h];const active=pending&&pending.id===d.id&&pending.p===p;
   const hint=d.name+' · '+name+(e?' ↔ '+other(e,d.id)[0].name+' '+port(...other(e,d.id)):' · '+(k==='co'?'Консоль':k==='fo'?'SFP':'RJ-45'));
-  return `<button title="${esc(hint)}" aria-label="${esc(hint)}" data-jack="${d.id},${p}" class="jack ${k} ${p%2===0?'below':''} ${e?'busy':''} ${active?'chosen':''} ${tool===k?'ready':''}" style="${at(x,y)}width:${w}px;height:${h}px;--wire:${colors[k]}"><small>${p===-1?name:p===0?'ETH 0':p}</small><i></i><b class="led ${e?lit?'lit':'dead':''}"></b>${e?'<span></span>':''}</button>`
+  return `<button title="${esc(hint)}" aria-label="${esc(hint)}" data-jack="${d.id},${p}" class="jack ${k} ${!chassis(d)||sw(d)?p%2===0?'below':'':'networkport'} ${e?'busy':''} ${active?'chosen':''} ${tool===k?'ready':''}" style="${at(x,y)}width:${w}px;height:${h}px;--wire:${colors[k]}"><small>${router(d)||ctrl(d)?name:p===-1?name:p===0?'ETH 0':p}</small><i></i><b class="led ${e?lit?'lit':'dead':''}"></b>${e?'<span></span>':''}</button>`
  }
  let pc=0;
  panels.forEach((d,i)=>{
-  const isSw=sw(d),x=isSw?0:pc%4*220,top=y,w=isSw?858:198;
+  const isSw=chassis(d),x=isSw?0:pc%4*220,top=y,w=isSw?858:198;
   const label=`<button class="rackname" data-open="${d.id}"><i class="status"></i>${esc(d.name)} <span>${esc(isSw?model(d):d.ip||model(d))}</span></button>`;
-  const face=isSw?`<div class="face ${vendor}"><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><div class="maker">${brand(vendor)}<b>${vendors[vendor]}</b></div><div class="lights">SYS <b></b><br>STAT <b></b></div><span class="sfp">SFP</span><span class="vents"></span></div>`:`<div class="face host"><span class="vents"></span><span class="vents"></span></div>`;
+  const face=isSw?`<div class="face ${vendor}"><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><div class="maker">${d.kind==='isp'?I('Network',22):brand(vendor)}<b>${d.kind==='isp'?'ISP':vendors[vendor]}</b></div><div class="lights">SYS <b></b><br>STAT <b></b></div>${faceExtra(d)}<span class="vents"></span></div>`:`<div class="face host ${ap(d)?'aphost':''}"><span class="vents"></span><span class="vents"></span></div>`;
   rows+=`<div class="rackrow ${isSw?'rackdevice':'rackhost'}" style="${at(x,top)}width:${w}px">${label}${face}${ports(d).map(p=>socket(d,p,x,top)).join('')}<button class="rackcli" data-cli="${d.id}" title="Открыть консоль">${I('SquareTerminal',17)}</button></div>`;
   data[d.id]=top;
   if(isSw)y+=208;else if(++pc%4===0||i===panels.length-1)y+=183

@@ -41,25 +41,30 @@ function drawTests(){
  $('#testlist').innerHTML=tempRule.tests.map((t,i)=>`<div class="testrow">${I('CircleCheck',16)}<span>${esc(condition(t))}</span><button data-remtest="${i}">${I('X',17)}</button></div>`).join('')
 }
 function drawTestFields(reset=false){
- const k=val('kind'),list=lab.nodes.filter(d=>['link','name'].includes(k)||(['ip','ping'].includes(k)?!sw(d):sw(d)));
+ const k=val('kind'),list=lab.nodes.filter(d=>candidate(k,d));
  const opts=ds=>ds.map(d=>[d.id,d.name]);
- const first=list.find(d=>d.id===+val('a'))||list[0],others=list.filter(d=>d!==first),second=others.find(d=>d.id===+val('b'))||others[0];
+ const first=list.find(d=>d.id===+val('a'))||list[0],others=k==='wifi'?lab.nodes.filter(ap):list.filter(d=>d!==first),second=others.find(d=>d.id===+val('b'))||others[0];
  const portList=d=>ports(d).filter(p=>p!==-1||k==='link').map(p=>[p,port(d,p)]);
- const hasB=k==='link'||k==='ping',hasPort=['link','access','trunk','up'].includes(k);
+ const hasB=['link','ping','ospf','wifi'].includes(k),hasPort=['link','access','trunk','up','ifip'].includes(k);
  if(!first||hasB&&!second){$('#testfields').innerHTML='<p class="full">Для этого условия недостаточно подходящих устройств.</p>';return}
  const fld=(key,label,arr,current)=>field(label,select(key,arr,current));
- $('#testfields').innerHTML=fld('a','Устройство',opts(list),first.id)+(hasPort?fld('p','Интерфейс',portList(first),reset?undefined:val('p')||portList(first).find(([p])=>p>=0)?.[0]):'')+(hasB?fld('b','Второе устройство',opts(others),second.id):'')+(k==='link'?fld('q','Второй интерфейс',portList(second),reset?undefined:val('q')||portList(second).find(([p])=>p>=0)?.[0]):'')+(['access','trunk','vlan'].includes(k)?field('VLAN ID',input('target',reset?10:val('target')||10,4)):'')+(['ip','name'].includes(k)?field(k==='ip'?'IPv4 / префикс':'Ожидаемое имя',input('target',k==='ip'?(first.ip||'192.168.1.10')+'/'+first.bits:first.name)):'')+(k==='up'?fld('target','Состояние',[['up','Включён'],['down','Выключен']],'up'):'');
+ $('#testfields').innerHTML=fld('a','Устройство',opts(list),first.id)+(hasPort?fld('p','Интерфейс',portList(first),reset?undefined:val('p')||portList(first).find(([p])=>p>=0)?.[0]):'')+(hasB?fld('b','Второе устройство',opts(others),second.id):'')+(k==='link'?fld('q','Второй интерфейс',portList(second),reset?undefined:val('q')||portList(second).find(([p])=>p>=0)?.[0]):'')+(['access','trunk','vlan'].includes(k)?field('VLAN ID',input('target',reset?10:val('target')||10,4)):'')+(['ip','name'].includes(k)?field(k==='ip'?'IPv4 / префикс':'Ожидаемое имя',input('target',k==='ip'?(first.ip||'192.168.1.10')+'/'+first.bits:first.name)):'')+(k==='up'?fld('target','Состояние',[['up','Включён'],['down','Выключен']],'up'):'')+extraFields(k);
  if(reset)for(const id of ['p','q'])if(val(id)==='-1')$('#'+id).selectedIndex=1
 }
 function addTest(){
  const k=val('kind'),a=device(+val('a')),b=device(+val('b')),p=+val('p'),q=+val('q'),target=val('target');
  if(!a)return error('Выберите другое условие.');
  const t={kind:k,a:a.id};if(b)t.b=b.id;if($('#p'))t.p=p;if($('#q'))t.q=q;
- if(k==='link'&&(ptype(a,p)!==ptype(b,q)||p===-1&&sw(a)===sw(b)))return error('Нужны совместимые порты.');
+ if(k==='link'&&(ptype(a,p)!==ptype(b,q)||p===-1&&managed(a)===managed(b)))return error('Нужны совместимые порты.');
  if(['vlan','access','trunk'].includes(k)){if(!vlanOk(+target))return error('Укажите VLAN от 1 до 4094.');t.v=+target}
  if(['name','ip','up'].includes(k)){
   if(k==='ip'){const [ip,bits,...rest]=target.split('/');if(rest.length||!validIP(ip,+bits))return error('Укажите IPv4 и префикс, например 192.168.1.10/24.');t.value=ip+'/'+Number(bits)}
   else{if(k==='name'&&!/^[\p{L}\d._-]{1,32}$/u.test(target))return error('Проверьте имя без пробелов.');t.value=target}
+ }
+ if(['static','learned','ifip'].includes(k)){
+  const prefix=parsePrefix(val('prefix'),k==='ifip');if(!prefix)return error('Проверьте IPv4 и длину префикса.');
+  t.value=prefix.ip+'/'+prefix.bits;
+  if(k==='static'){t.via=val('nexthop');if(!isUnicast(t.via))return error('Неверный адрес следующего узла.')}
  }
  if(tempRule.tests.length>=100)return error('Лимит условий в этапе достигнут.');
  if(tempRule.tests.some(x=>condition(x)===condition(t)))return error('Условие уже добавлено.');
@@ -74,6 +79,7 @@ function saveRule(){
 function hint(){
  const r=lab.task.rules.find(r=>!success(r));if(!r)return;
  const t=r.tests.find(t=>!passesTest(t)),d=device(t.a);if(!d)return notify('Восстановите удалённое устройство.');
+ if(Object.hasOwn(moreTypes,t.kind))return extraHint(t,d);
  const c=vendor==='c',p=port(d,t.p),k=t.kind;
  let code='',msg='Разверните этап в панели задания и проверьте каждое условие.';
  if(['trunk','vlan','access','up'].includes(k)){

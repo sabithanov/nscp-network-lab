@@ -1,0 +1,38 @@
+[hidden]{display:none!important}
+.node.gear-isp>span{left:79%}.map:has(.gear-ap) .gear-sw>span{left:76%}.rackhost .rackname{gap:4px;font-size:15px;max-width:169px}.rackhost .rackname span{font-size:12px;white-space:nowrap}.node.gear-ac>span{left:50%}
+#palette .card{min-height:53px;padding:6px 9px;gap:10px;margin-bottom:7px}
+#palette .card b{font-size:13px;letter-spacing:-.02em}
+#palette .card small{font-size:12px;margin-top:0}
+#palette .card>.machine{width:46px;max-height:32px}
+#palette .card>svg:last-child{width:14px}
+#palette .paletteScroll h3{margin:16px 0 7px}
+#header .headright{gap:9px}.labbtn{padding:0 12px}
+.lesson{display:flex;justify-content:flex-start;width:100%;padding:13px;text-align:left;gap:14px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.lesson:hover{border-color:#88abf8;background:#f4f8ff}
+.lesson>span{background:var(--pale);color:var(--p);padding:10px;border-radius:10px;flex-shrink:0}.lesson:nth-child(2)>span{background:#e6f8f3;color:#019878}.lesson:nth-child(3)>span{background:#f0edff;color:#7552d2}
+.lesson small{margin-top:4px}.lesson b{font-size:16px}
+.routerdlg{width:min(710px,95vw)}.nethead,.rnav,.toggle,.device-status,.hops>div,.rface,.rstatic{display:flex;align-items:center;gap:12px}
+.nethead .machine{width:112px;max-height:65px}
+.nethead .field{max-width:240px;margin-right:auto}
+.rnav{gap:4px;padding:4px;background:#f0f4fa;border-radius:10px;margin:18px 0;overflow:auto}
+.rnav .btn{flex:1;min-width:fit-content;height:37px;border-radius:8px;padding:0 10px}
+.rnav .on{background:white;color:var(--p);box-shadow:var(--shadow)}
+.rface,.rstatic{display:grid;grid-template-columns:1fr 1.35fr 1.35fr 96px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rstatic{grid-template-columns:1fr 1fr 38px}
+.rface>input,.rstatic>input{min-width:0;width:100%;border:1px solid #d4ddeb;border-radius:8px;padding:10px;font:13px Plex,monospace}
+.rface b{font-size:13px}.toggle{font-size:14px;font-weight:650;gap:6px;cursor:pointer}.toggle input{height:16px;width:16px;accent-color:var(--p)}
+.rowhead{color:var(--muted);margin-top:10px;border-bottom:none;padding-bottom:3px}
+.note{margin-top:16px;line-height:1.55}
+.rpool{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:14px}.rpool .btn{align-self:end}
+.portid{display:grid;grid-template-columns:10px 1fr;font-size:14px;gap:3px 6px;text-align:left}.portid small{grid-column:2}
+.device-status{border-radius:8px;background:var(--pale);padding:10px 13px;white-space:pre-line;font:13px/1.65 Plex,monospace}
+.field input:disabled{background:#f3f6fc;color:#659}.routerdlg pre{font-size:13px;overflow:auto;white-space:pre;max-height:225px}
+.online{color:#087251;background:#ecfbf4}.failed{color:#ad4a15;background:#fff3e5}
+.hops{margin:14px 0}.hops>div{margin:9px 0;font-size:15px;font-weight:750}
+.rackTitle{position:absolute;bottom:5px;left:43%;font:700 12px Manrope;letter-spacing:.07em}.rackdevice .jack.networkport small{font-size:11px;top:-23px}
+.blankModule{position:absolute;top:36px;left:220px;width:109px;height:42px;border-radius:3px;background:linear-gradient(#0b1d3610,#0b172f50);border:1px solid #19273787;box-shadow:inset 0 2px 3px #0002,0 1px #fff5}
+.blankModule.right{left:auto;right:43px;width:97px}
+.blankModule i{position:absolute;left:6px;top:17px;width:7px;height:7px;background:radial-gradient(#556172 20%,#bcc6d3 53%,#192739 65%);border-radius:50%}.blankModule i+i{left:auto;right:6px}.aphost{border:3px solid #6f98c7}.miniNode{width:103px}.airlabel{background:#f3eeff;color:#7352cf;border-color:#d6c4fc;white-space:nowrap}.switch small,.miniNode small{max-width:164px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:1440px){#header .labbtn span{display:none}#header .labbtn{width:40px;padding:0}}
+@media(max-width:1260px){#header .headright{gap:5px}.headright [data-act=help]{display:none}#palette .card{gap:7px;padding:6px}#palette .card b{font-size:12px}#palette .card .machine{width:41px}}
+@media(max-width:630px){.nethead .machine{display:none}.nethead{gap:6px}.rface{grid-template-columns:1fr 1.4fr;gap:8px}.rowhead{display:none}.rnav .btn{font-size:12px;padding:0 6px}.rnav{gap:1px}.rstatic{grid-template-columns:1fr 1fr 24px;gap:5px}.rpool{padding:10px}.portid{justify-self:start}.routerdlg pre{font-size:12px}.visibility .btn{padding:0 7px}.visibility svg{display:block}.visibility .btn{font-size:0;gap:0}.project span{max-width:32vw}.field>span{font-size:13px}.btn.labbtn{width:35px!important}}

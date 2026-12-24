@@ -1,11 +1,14 @@
 const session=d=>sessions[d.id]??={mode:'user',history:[],lines:[],pos:0};
 function promptFor(d,s){
+ if(router(d))return l3Prompt(d,s);
  if(!sw(d))return d.name+'>';
  if(vendor==='h')return s.mode==='user'?'<'+d.name+'>':'['+d.name+({int:'-GigabitEthernet0/0/'+s.p,vlan:'-vlan'+s.v}[s.mode]||'')+']';
  return d.name+({user:'>',exec:'#',conf:'(config)#',int:'(config-if)#',vlan:'(config-vlan)#'}[s.mode])
 }
 function help(d){
- return !sw(d)?'ipconfig    ping <IPv4>    clear':vendor==='c'?`enable   configure terminal   hostname <имя>   vlan <ID>
+ if(router(d))return l3Help();
+ if(ctrl(d)||ap(d))return 'show wlan   display wlan   ipconfig   ping <IPv4>   traceroute <IPv4>';
+ return !sw(d)?'ipconfig   ipconfig /renew   ipconfig /release   ping <IPv4>   tracert <IPv4>   clear':vendor==='c'?`enable   configure terminal   hostname <имя>   vlan <ID>
 interface Gi1/0/1   switchport mode access|trunk
 switchport access vlan 10   switchport trunk allowed vlan add 10,20
 shutdown   no shutdown   exit   end   show vlan brief
@@ -32,12 +35,15 @@ function command(d,s,raw){
  const fail='Команда недоступна в этом режиме. Наберите ? для справки.';
  if(q==='?'||q==='help')return help(d);
  if(q==='clear'||q==='cls'){s.lines=[];return ''}
+ if(/^(ping|traceroute|tracert) \S+$/.test(q)&&!sw(d))return traceOutput(d,q.split(' ')[1],!q.startsWith('ping'));
+ if(router(d))return routeCLI(d,s,line);
  if(!sw(d)){
-  if(q==='ipconfig')return 'Ethernet 0   '+(d.ip?d.ip+'/'+d.bits:'адрес не задан')+'   '+(enabled(edgeAt(d.id,0))?'UP':'DOWN');
-  if(q.startsWith('ping ')){
-   const dest=lab.nodes.find(t=>t.ip===q.slice(5)||t.name.toLowerCase()===q.slice(5));
-   return ping(d,dest)?'Reply from '+dest.ip+'   •   4/4   •   Потерь 0%':'Узел недоступен. Проверьте IP, кабели и VLAN.'
-  }return fail
+  if((ap(d)||ctrl(d))&&['show wlan','display wlan'].includes(q))return radioInfo(d);
+  if(q==='ipconfig /renew'||q==='ipconfig /release'){
+   remember();d.auto=true;d.released=q.endsWith('release');sim=simulate();return d.released?'Адрес освобождён':d.ip?'DHCP · '+d.ip+'/'+d.bits+'   GW '+d.gw:'Сервер DHCP не ответил'
+  }
+  if(q==='ipconfig')return (d.wifi?'Wi-Fi  '+d.wifi.ssid:'Ethernet 0')+'   '+(d.ip?d.ip+'/'+d.bits:'адрес не задан')+'   '+(sim.domain(d)?'UP':'DOWN')+'\nGateway   '+(d.gw||'—')+'    DNS   '+(d.dns||'—')+'    DHCP   '+(d.auto?'ON':'OFF');
+  return fail
  }
  function change(fn){remember();fn();return ''}
  if(c&&q.match(/^en(able)?$/)&&m==='user'){s.mode='exec';return ''}
@@ -97,7 +103,7 @@ function command(d,s,raw){
 }
 const validName=(name,d)=>/^[\p{L}\d._-]{1,32}$/u.test(name)&&!lab.nodes.some(t=>t!==d&&t.name.toLowerCase()===name.toLowerCase());
 function openTerm(id){
- const d=device(id)||lab.nodes.find(sw)||lab.nodes[0];if(!d)return notify('Сначала добавьте устройство.');
+ const d=device(id)||lab.nodes.find(router)||lab.nodes.find(sw)||lab.nodes[0];if(!d)return notify('Сначала добавьте устройство.');
  termId=d.id;sel=d.id;tool='select';pending=null;closeModal();closeSide();render();$('#cmd')?.focus()
 }
 let largeTerm=false;
@@ -105,7 +111,7 @@ function drawTerm(){
  const t=$('#term'),d=device(termId);t.hidden=!d;if(!d){t.innerHTML='';return}
  const s=session(d);
  t.classList.toggle('big',largeTerm);
- t.innerHTML=`<div class="termhead">${I('SquareTerminal',20)}<b>Консоль</b><select id="termSelect" aria-label="Устройство">${lab.nodes.map(n=>`<option value="${n.id}" ${n===d?'selected':''}>${esc(n.name)}</option>`).join('')}</select><span class="termtype">${sw(d)?vendor==='c'?'Cisco IOS':'Huawei VRP':'Терминал ПК'} · учебный режим</span><div class="spacer"></div>${btn('termhelp','CircleHelp','Справка')+btn('termexpand',largeTerm?'Shrink':'Expand','Изменить высоту')+btn('termclose','X','Закрыть')}</div>
+ t.innerHTML=`<div class="termhead">${I('SquareTerminal',20)}<b>Консоль</b><select id="termSelect" aria-label="Устройство">${lab.nodes.map(n=>`<option value="${n.id}" ${n===d?'selected':''}>${esc(n.name)}</option>`).join('')}</select><span class="termtype">${managed(d)?vendor==='c'?'Cisco IOS':'Huawei VRP':'Терминал ПК'} · учебный режим</span><div class="spacer"></div>${btn('termhelp','CircleHelp','Справка')+btn('termexpand',largeTerm?'Shrink':'Expand','Изменить высоту')+btn('termclose','X','Закрыть')}</div>
  <div id="screen"><div class="welcome">${esc(d.name)}   •   ${esc(model(d))}   ·   ? для списка команд</div>${s.lines.map(line=>`<div class="${line.echo?'echo':'response'}">${esc(line.msg)}</div>`).join('')}<div class="cmdline"><span>${esc(promptFor(d,s))}</span><input spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="500" id="cmd" aria-label="Команда"></div></div>`;
  const field=$('#cmd');$('#screen').scrollTop=$('#screen').scrollHeight;
  $('#termSelect').onchange=e=>openTerm(+e.target.value);

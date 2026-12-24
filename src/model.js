@@ -4,13 +4,13 @@ const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="non
 const range=n=>Array.from({length:n},(_,i)=>i+1),clamp=(a,min,max)=>Math.min(max,Math.max(min,a));
 const vendors={c:'Cisco',h:'Huawei'}, hosts={pc:'Компьютер',book:'Ноутбук',srv:'Сервер'};
 const cables={cu:'Витая пара',fo:'Оптоволокно',co:'Консольный'}, colors={cu:'#2874f5',fo:'#ef9516',co:'#00b7b1'};
-const sw=d=>d?.kind==='sw',model=(d,v=vendor)=>sw(d)?(v==='c'?'Catalyst 2960X-'+d.n+'TS-L':'S5735-L'+d.n+'T4S-A1'):hosts[d.kind];
-const port=(d,p,v=vendor)=>p===-1?(sw(d)?'Console':'RS-232'):sw(d)?(v==='c'?'Gi1/0/':'GE0/0/')+p:'Eth0';
-const ptype=(d,p)=>p===-1?'co':sw(d)&&p>d.n?'fo':'cu';
-const ports=d=>sw(d)?[-1,...range(d.n+4)]:[0,-1];
-const pcfg=(d,p)=>d?.cfg?.[p]||{mode:'access',vlan:1,up:true,allow:vendor==='c'?'*':[1]};
+const sw=d=>d?.kind==='sw',model=(d,v=vendor)=>sw(d)?(v==='c'?'Catalyst 2960X-'+d.n+'TS-L':'S5735-L'+d.n+'T4S-A1'):managed(d)?profile(d,v)[0]:hosts[d.kind];
+const port=(d,p,v=vendor)=>p===-1?(managed(d)?'Console':'RS-232'):router(d)?(v==='c'?'Gi0/0/':'GE0/0/')+(p-1):ap(d)||ctrl(d)?'GE0/0/0':sw(d)?(v==='c'?'Gi1/0/':'GE0/0/')+p:'Eth0';
+const ptype=(d,p,v=vendor)=>p===-1?'co':(sw(d)&&p>d.n||router(d)&&p>profile(d,v)[1])?'fo':'cu';
+const ports=d=>router(d)?[-1,...rports(d)]:sw(d)?[-1,...range(d.n+4)]:[0,-1];
+const pcfg=(d,p)=>router(d)&&p>0?d.l3.ifs[p]:d?.cfg?.[p]||{mode:'access',vlan:1,up:true,allow:vendor==='c'?'*':[1]};
 const conf=(d,p,values)=>d.cfg[p]={...pcfg(d,p),...values};
-const node=(id,kind,name,x,y,n=24,ip='')=>({id,kind,n:kind==='sw'?n:0,name,x,y,ip,bits:24,vlans:[1],cfg:{}});
+const node=(id,kind,name,x,y,n=24,ip='',v=vendor)=>extendNode({id,kind,n:kind==='sw'||kind==='rt'?n:0,name,x,y,ip,bits:24,vlans:[1],cfg:{}},v);
 const vlanOk=n=>Number.isInteger(n)&&n>=1&&n<=4094;
 function validIP(ip,bits=24){
  if(typeof ip!=='string'||!Number.isInteger(bits)||bits<1||bits>30)return false;
@@ -26,32 +26,11 @@ const edgeAt=(id,p)=>lab.edges.find(e=>hit(e,id,p));
 const other=(e,id)=>id===e.a?[device(e.b),e.q]:[device(e.a),e.p];
 const enabled=e=>e&&pcfg(device(e.a),e.p).up&&pcfg(device(e.b),e.q).up;
 const passes=(d,p,v)=>{const c=pcfg(d,p);return c.up&&d.vlans.includes(v)&&(c.mode==='access'?c.vlan===v:c.allow==='*'||c.allow.includes(v))};
-// An untagged host frame enters an access port. Only like-tagged trunks
-// transport that VLAN between switches. No routed or native VLAN translation.
-function ping(a,b){
- if(!a||!b||sw(a)||sw(b)||a.id===b.id||!validIP(a.ip,a.bits)||!validIP(b.ip,b.bits))return false;
- if([a,b].some(x=>lab.nodes.some(y=>y!==x&&y.ip===x.ip))||net(a,a)!==net(a,b)||net(b,b)!==net(b,a))return false;
- const e=edgeAt(a.id,0);if(!enabled(e))return false;
- const [start,p]=other(e,a.id);if(!sw(start))return start===b;
- const c=pcfg(start,p);if(c.mode!=='access'||!passes(start,p,c.vlan))return false;
- const seen=new Set(),queue=[start];
- while(queue.length){
-  const cur=queue.shift();if(seen.has(cur.id))continue;seen.add(cur.id);
-  for(const link of lab.edges){
-   if((cur.id!==link.a&&cur.id!==link.b)||link.k==='co'||!enabled(link))continue;
-   const out=cur.id===link.a?link.p:link.q;
-   if(!passes(cur,out,c.vlan))continue;
-   const [next,q]=other(link,cur.id),m=pcfg(cur,out).mode;
-   if(!sw(next)){if(next===b&&m==='access')return true;continue}
-   if(pcfg(next,q).mode===m&&passes(next,q,c.vlan)&&!seen.has(next.id))queue.push(next);
-  }
- }
- return false
-}
 const types={link:'Соединение портов',vlan:'Создана VLAN',access:'Порт доступа в VLAN',trunk:'VLAN разрешена на транке',ip:'Адрес и префикс',ping:'Связь между узлами',name:'Имя устройства',up:'Состояние порта'};
 function passesTest(t){
  const a=device(t.a),b=device(t.b);if(!a)return false;
  const c=pcfg(a,t.p);
+ if(Object.hasOwn(moreTypes,t.kind))return extraCheck(t,a,b);
  switch(t.kind){
  case 'link':{let e=edgeAt(a.id,t.p);return !!e&&hit(e,t.b,t.q)}
  case 'vlan':return a.vlans.includes(t.v);
@@ -70,6 +49,7 @@ function score(){
 }
 function condition(t){
  const a=device(t.a),b=device(t.b);if(!a||(['link','ping'].includes(t.kind)&&!b))return 'Устройство удалено';
+ if(Object.hasOwn(moreTypes,t.kind))return extraLabel(t,a,b);
  const label=a.name+' '+port(a,t.p),v='VLAN '+t.v;
  return {link:label+' ↔ '+b?.name+' '+(b?port(b,t.q):''),vlan:a.name+' · '+v,access:label+' · access '+v,trunk:label+' · trunk '+v,ip:a.name+' · '+t.value,ping:a.name+' ↔ '+b?.name+' · ping',name:a.name+' → '+t.value,up:label+' · '+t.value}[t.kind]
 }
@@ -104,7 +84,7 @@ function persist(){
  try{localStorage.setItem(STORAGE,JSON.stringify({vendor,projects}));return true}catch{offlineWarning=true;return false}
 }
 function load(){
- try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&['c','h'].includes(s.vendor)){vendor=s.vendor;for(const v of ['c','h'])if(s.projects[v]){validate(s.projects[v].lab);validate(s.projects[v].initial);projects[v]=s.projects[v]}}}catch{projects={}}
+ try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&['c','h'].includes(s.vendor)){vendor=s.vendor;for(const v of ['c','h'])if(s.projects[v]){validate(s.projects[v].lab,v);validate(s.projects[v].initial,v);projects[v]=s.projects[v]}}}catch{projects={}}
  lab=projects[vendor]?.lab||demo(vendor);initial=projects[vendor]?.initial||cp(lab);
 }
 function remember(){past.push(cp({lab,initial}));if(past.length>60)past.shift();future=[]}
@@ -113,19 +93,19 @@ function undo(back){
  if(!from.length)return;
  to.push(cp({lab,initial}));({lab,initial}=from.pop());sessions={};termId=null;sel=null;pending=null;expanded=-1;render()
 }
-function validate(l){
+function validate(l,v=vendor){
  const ok=b=>{if(!b)throw Error('Файл содержит неверные данные')},str=(s,n)=>typeof s==='string'&&s.length<=n;
  ok(str(l.title,90)&&Array.isArray(l.nodes)&&l.nodes.length<=100&&Array.isArray(l.edges)&&l.edges.length<=1500&&Number.isSafeInteger(l.seq)&&l.seq>0&&l.seq<1e8);
  let by=new Map(),taken=new Set();
  for(const d of l.nodes){
-  ok(d&&Number.isInteger(d.id)&&d.id>0&&d.id<l.seq&&!by.has(d.id)&&['sw','book','pc','srv'].includes(d.kind)&&str(d.name,32)&&/^[\p{L}\d._-]+$/u.test(d.name)&&[d.x,d.y].every(x=>Number.isFinite(x)&&Math.abs(x)<50000));
-  ok((sw(d)?[24,48]:[0]).includes(d.n)&&Array.isArray(d.vlans)&&d.vlans.every(vlanOk)&&d.vlans.includes(1)&&Number.isInteger(d.bits)&&d.bits>0&&d.bits<=30&&(d.ip===''||validIP(d.ip,d.bits)));
+  ok(d&&Number.isInteger(d.id)&&d.id>0&&d.id<l.seq&&!by.has(d.id)&&['sw','book','pc','srv','rt','isp','ac','ap'].includes(d.kind)&&str(d.name,32)&&/^[\p{L}\d._-]+$/u.test(d.name)&&[d.x,d.y].every(x=>Number.isFinite(x)&&Math.abs(x)<50000));
+  checkExtra(d,v,ok);ok((sw(d)?[24,48]:d.kind==='rt'?[2,3]:[0]).includes(d.n)&&Array.isArray(d.vlans)&&d.vlans.every(vlanOk)&&d.vlans.includes(1)&&Number.isInteger(d.bits)&&d.bits>0&&d.bits<=30&&(d.ip===''||validIP(d.ip,d.bits)));
   ok(d.cfg&&typeof d.cfg==='object'&&!Array.isArray(d.cfg));
   for(const [p,c] of Object.entries(d.cfg))ok(sw(d)&&ports(d).includes(+p)&&+p>0&&vlanOk(c.vlan)&&['access','trunk'].includes(c.mode)&&typeof c.up==='boolean'&&(c.allow==='*'||Array.isArray(c.allow)&&c.allow.every(vlanOk)));
   by.set(d.id,d)
  }
  for(const e of l.edges){
-  const a=by.get(e.a),b=by.get(e.b);ok(a&&b&&a!==b&&ports(a).includes(e.p)&&ports(b).includes(e.q)&&ptype(a,e.p)===e.k&&ptype(b,e.q)===e.k&&(e.k!=='co'||sw(a)!==sw(b)));
+  const a=by.get(e.a),b=by.get(e.b);ok(a&&b&&a!==b&&ports(a).includes(e.p)&&ports(b).includes(e.q)&&ptype(a,e.p,v)===e.k&&ptype(b,e.q,v)===e.k&&(e.k!=='co'||managed(a)!==managed(b)));
   for(const k of [e.a+'-'+e.p,e.b+'-'+e.q]){ok(!taken.has(k));taken.add(k)}
  }
  ok(Array.isArray(l.zones)&&l.zones.length<12&&l.zones.every(z=>str(z.label,32)&&str(z.sub,32)&&Array.isArray(z.ids)&&z.ids.every(Number.isInteger)));
@@ -135,9 +115,11 @@ function validate(l){
   for(const t of r.tests){
    ok(Object.hasOwn(types,t.kind)&&Number.isInteger(t.a)&&[t.p,t.b,t.q,t.v].every(x=>x===undefined||Number.isInteger(x))&&(t.value===undefined||str(t.value,64)));
    const a=by.get(t.a),b=by.get(t.b);
+   if(['static','learned','ifip'].includes(t.kind))ok(typeof t.value==='string'&&parsePrefix(t.value,t.kind==='ifip')&&(!a||router(a))&&(t.kind!=='static'||isUnicast(t.via)));
+   if(t.kind==='ospf')ok((!a||router(a))&&(!b||router(b)));
    if(['vlan','access','trunk'].includes(t.kind))ok(vlanOk(t.v)&&(!a||sw(a)));
-   if(['access','trunk','up'].includes(t.kind)&&a)ok(t.p>0&&sw(a)&&ports(a).includes(t.p));
-   if(t.kind==='link'&&a&&b)ok(a!==b&&ports(a).includes(t.p)&&ports(b).includes(t.q)&&ptype(a,t.p)===ptype(b,t.q));
+   if(['access','trunk','up'].includes(t.kind)&&a)ok(t.p>0&&(sw(a)||t.kind==='up'&&router(a))&&ports(a).includes(t.p));
+   if(t.kind==='link'&&a&&b)ok(a!==b&&ports(a).includes(t.p)&&ports(b).includes(t.q)&&ptype(a,t.p,v)===ptype(b,t.q,v));
   }
  }
  return l

@@ -42,6 +42,45 @@ select{appearance:none;padding-right:33px;background:url("data:image/svg+xml,%3C
 @media(max-width:1060px){#palette,#exercise{display:none;position:absolute;top:0;bottom:0;width:min(322px,85vw);box-shadow:0 15px 32px #17315830}#palette{left:0}#exercise{right:0}body[data-side=left] #palette,body[data-side=right] #exercise,.sideleft,.sideright,.openpalette{display:flex}.autosave{width:auto}.card{font-size:14px}.card .machine{width:56px}.stats{gap:12px}}
 @media(max-width:820px){#header{height:110px;grid-template-columns:1fr auto;grid-template-rows:56px 48px;padding:0 12px}nav{grid-row:2;grid-column:1/-1;justify-self:center}.project span{max-width:32vw}.headright{gap:6px}#footer .autosave{display:none}#footer{gap:5px;padding:0 11px}.termhead .btn{width:28px}.termhead{padding:0 9px}.sideleft,.sideright{height:36px;top:70px;width:auto}.tools{top:14px}.tip{top:115px}#screen{font-size:13px;padding:12px}#term{bottom:6px;left:5px;right:5px}.zoom .btn{width:28px}}
 @media(max-width:560px){.headleft .logo span,.headright [data-act=help],#footer svg,.stats span svg,.termhead>b,.termhead>svg{display:none}.project span{max-width:37vw}.tools{gap:0}.tools .icon{width:30px}.tools .sep{margin:0 3px}.headleft{gap:4px}.tools{top:14px}.sideleft,.sideright{top:70px}.tip{top:116px}.tip{font-size:12px;max-width:94%;white-space:normal}.tip svg:first-child{display:none}.zoom,.visibility{bottom:14px}.visibility .btn{font-size:12px;padding:0 5px}.visibility svg{display:none}#zoom{min-width:40px}.dlgbody,.dlghead,.dlgfoot{padding:14px}.portgrid{grid-template-columns:1fr}.dlgfoot .btn{font-size:13px;padding:0 11px}.rule{gap:6px}.num{display:none}.devicehero .machine{width:100px}#footer button{font-size:12px;padding-left:10px}.stats,#footer span{gap:4px}#toast{width:85%;text-align:center}.emptyarea{width:285px}nav .btn{padding:0 10px}.rackrow .rackname span{max-width:120px;text-overflow:ellipsis;overflow:hidden}.fields.titles{grid-template-columns:1fr 80px}}
+
+[hidden]{display:none!important}
+.node.gear-isp>span{left:79%}.map:has(.gear-ap) .gear-sw>span{left:76%}.rackhost .rackname{gap:4px;font-size:15px;max-width:169px}.rackhost .rackname span{font-size:12px;white-space:nowrap}.node.gear-ac>span{left:50%}
+#palette .card{min-height:53px;padding:6px 9px;gap:10px;margin-bottom:7px}
+#palette .card b{font-size:13px;letter-spacing:-.02em}
+#palette .card small{font-size:12px;margin-top:0}
+#palette .card>.machine{width:46px;max-height:32px}
+#palette .card>svg:last-child{width:14px}
+#palette .paletteScroll h3{margin:16px 0 7px}
+#header .headright{gap:9px}.labbtn{padding:0 12px}
+.lesson{display:flex;justify-content:flex-start;width:100%;padding:13px;text-align:left;gap:14px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.lesson:hover{border-color:#88abf8;background:#f4f8ff}
+.lesson>span{background:var(--pale);color:var(--p);padding:10px;border-radius:10px;flex-shrink:0}.lesson:nth-child(2)>span{background:#e6f8f3;color:#019878}.lesson:nth-child(3)>span{background:#f0edff;color:#7552d2}
+.lesson small{margin-top:4px}.lesson b{font-size:16px}
+.routerdlg{width:min(710px,95vw)}.nethead,.rnav,.toggle,.device-status,.hops>div,.rface,.rstatic{display:flex;align-items:center;gap:12px}
+.nethead .machine{width:112px;max-height:65px}
+.nethead .field{max-width:240px;margin-right:auto}
+.rnav{gap:4px;padding:4px;background:#f0f4fa;border-radius:10px;margin:18px 0;overflow:auto}
+.rnav .btn{flex:1;min-width:fit-content;height:37px;border-radius:8px;padding:0 10px}
+.rnav .on{background:white;color:var(--p);box-shadow:var(--shadow)}
+.rface,.rstatic{display:grid;grid-template-columns:1fr 1.35fr 1.35fr 96px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rstatic{grid-template-columns:1fr 1fr 38px}
+.rface>input,.rstatic>input{min-width:0;width:100%;border:1px solid #d4ddeb;border-radius:8px;padding:10px;font:13px Plex,monospace}
+.rface b{font-size:13px}.toggle{font-size:14px;font-weight:650;gap:6px;cursor:pointer}.toggle input{height:16px;width:16px;accent-color:var(--p)}
+.rowhead{color:var(--muted);margin-top:10px;border-bottom:none;padding-bottom:3px}
+.note{margin-top:16px;line-height:1.55}
+.rpool{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:14px}.rpool .btn{align-self:end}
+.portid{display:grid;grid-template-columns:10px 1fr;font-size:14px;gap:3px 6px;text-align:left}.portid small{grid-column:2}
+.device-status{border-radius:8px;background:var(--pale);padding:10px 13px;white-space:pre-line;font:13px/1.65 Plex,monospace}
+.field input:disabled{background:#f3f6fc;color:#659}.routerdlg pre{font-size:13px;overflow:auto;white-space:pre;max-height:225px}
+.online{color:#087251;background:#ecfbf4}.failed{color:#ad4a15;background:#fff3e5}
+.hops{margin:14px 0}.hops>div{margin:9px 0;font-size:15px;font-weight:750}
+.rackTitle{position:absolute;bottom:5px;left:43%;font:700 12px Manrope;letter-spacing:.07em}.rackdevice .jack.networkport small{font-size:11px;top:-23px}
+.blankModule{position:absolute;top:36px;left:220px;width:109px;height:42px;border-radius:3px;background:linear-gradient(#0b1d3610,#0b172f50);border:1px solid #19273787;box-shadow:inset 0 2px 3px #0002,0 1px #fff5}
+.blankModule.right{left:auto;right:43px;width:97px}
+.blankModule i{position:absolute;left:6px;top:17px;width:7px;height:7px;background:radial-gradient(#556172 20%,#bcc6d3 53%,#192739 65%);border-radius:50%}.blankModule i+i{left:auto;right:6px}.aphost{border:3px solid #6f98c7}.miniNode{width:103px}.airlabel{background:#f3eeff;color:#7352cf;border-color:#d6c4fc;white-space:nowrap}.switch small,.miniNode small{max-width:164px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:1440px){#header .labbtn span{display:none}#header .labbtn{width:40px;padding:0}}
+@media(max-width:1260px){#header .headright{gap:5px}.headright [data-act=help]{display:none}#palette .card{gap:7px;padding:6px}#palette .card b{font-size:12px}#palette .card .machine{width:41px}}
+@media(max-width:630px){.nethead .machine{display:none}.nethead{gap:6px}.rface{grid-template-columns:1fr 1.4fr;gap:8px}.rowhead{display:none}.rnav .btn{font-size:12px;padding:0 6px}.rnav{gap:1px}.rstatic{grid-template-columns:1fr 1fr 24px;gap:5px}.rpool{padding:10px}.portid{justify-self:start}.routerdlg pre{font-size:12px}.visibility .btn{padding:0 7px}.visibility svg{display:block}.visibility .btn{font-size:0;gap:0}.project span{max-width:32vw}.field>span{font-size:13px}.btn.labbtn{width:35px!important}}
 </style>
 </head>
 <body>
@@ -66,13 +105,13 @@ const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="non
 const range=n=>Array.from({length:n},(_,i)=>i+1),clamp=(a,min,max)=>Math.min(max,Math.max(min,a));
 const vendors={c:'Cisco',h:'Huawei'}, hosts={pc:'Компьютер',book:'Ноутбук',srv:'Сервер'};
 const cables={cu:'Витая пара',fo:'Оптоволокно',co:'Консольный'}, colors={cu:'#2874f5',fo:'#ef9516',co:'#00b7b1'};
-const sw=d=>d?.kind==='sw',model=(d,v=vendor)=>sw(d)?(v==='c'?'Catalyst 2960X-'+d.n+'TS-L':'S5735-L'+d.n+'T4S-A1'):hosts[d.kind];
-const port=(d,p,v=vendor)=>p===-1?(sw(d)?'Console':'RS-232'):sw(d)?(v==='c'?'Gi1/0/':'GE0/0/')+p:'Eth0';
-const ptype=(d,p)=>p===-1?'co':sw(d)&&p>d.n?'fo':'cu';
-const ports=d=>sw(d)?[-1,...range(d.n+4)]:[0,-1];
-const pcfg=(d,p)=>d?.cfg?.[p]||{mode:'access',vlan:1,up:true,allow:vendor==='c'?'*':[1]};
+const sw=d=>d?.kind==='sw',model=(d,v=vendor)=>sw(d)?(v==='c'?'Catalyst 2960X-'+d.n+'TS-L':'S5735-L'+d.n+'T4S-A1'):managed(d)?profile(d,v)[0]:hosts[d.kind];
+const port=(d,p,v=vendor)=>p===-1?(managed(d)?'Console':'RS-232'):router(d)?(v==='c'?'Gi0/0/':'GE0/0/')+(p-1):ap(d)||ctrl(d)?'GE0/0/0':sw(d)?(v==='c'?'Gi1/0/':'GE0/0/')+p:'Eth0';
+const ptype=(d,p,v=vendor)=>p===-1?'co':(sw(d)&&p>d.n||router(d)&&p>profile(d,v)[1])?'fo':'cu';
+const ports=d=>router(d)?[-1,...rports(d)]:sw(d)?[-1,...range(d.n+4)]:[0,-1];
+const pcfg=(d,p)=>router(d)&&p>0?d.l3.ifs[p]:d?.cfg?.[p]||{mode:'access',vlan:1,up:true,allow:vendor==='c'?'*':[1]};
 const conf=(d,p,values)=>d.cfg[p]={...pcfg(d,p),...values};
-const node=(id,kind,name,x,y,n=24,ip='')=>({id,kind,n:kind==='sw'?n:0,name,x,y,ip,bits:24,vlans:[1],cfg:{}});
+const node=(id,kind,name,x,y,n=24,ip='',v=vendor)=>extendNode({id,kind,n:kind==='sw'||kind==='rt'?n:0,name,x,y,ip,bits:24,vlans:[1],cfg:{}},v);
 const vlanOk=n=>Number.isInteger(n)&&n>=1&&n<=4094;
 function validIP(ip,bits=24){
  if(typeof ip!=='string'||!Number.isInteger(bits)||bits<1||bits>30)return false;
@@ -88,32 +127,11 @@ const edgeAt=(id,p)=>lab.edges.find(e=>hit(e,id,p));
 const other=(e,id)=>id===e.a?[device(e.b),e.q]:[device(e.a),e.p];
 const enabled=e=>e&&pcfg(device(e.a),e.p).up&&pcfg(device(e.b),e.q).up;
 const passes=(d,p,v)=>{const c=pcfg(d,p);return c.up&&d.vlans.includes(v)&&(c.mode==='access'?c.vlan===v:c.allow==='*'||c.allow.includes(v))};
-// An untagged host frame enters an access port. Only like-tagged trunks
-// transport that VLAN between switches. No routed or native VLAN translation.
-function ping(a,b){
- if(!a||!b||sw(a)||sw(b)||a.id===b.id||!validIP(a.ip,a.bits)||!validIP(b.ip,b.bits))return false;
- if([a,b].some(x=>lab.nodes.some(y=>y!==x&&y.ip===x.ip))||net(a,a)!==net(a,b)||net(b,b)!==net(b,a))return false;
- const e=edgeAt(a.id,0);if(!enabled(e))return false;
- const [start,p]=other(e,a.id);if(!sw(start))return start===b;
- const c=pcfg(start,p);if(c.mode!=='access'||!passes(start,p,c.vlan))return false;
- const seen=new Set(),queue=[start];
- while(queue.length){
-  const cur=queue.shift();if(seen.has(cur.id))continue;seen.add(cur.id);
-  for(const link of lab.edges){
-   if((cur.id!==link.a&&cur.id!==link.b)||link.k==='co'||!enabled(link))continue;
-   const out=cur.id===link.a?link.p:link.q;
-   if(!passes(cur,out,c.vlan))continue;
-   const [next,q]=other(link,cur.id),m=pcfg(cur,out).mode;
-   if(!sw(next)){if(next===b&&m==='access')return true;continue}
-   if(pcfg(next,q).mode===m&&passes(next,q,c.vlan)&&!seen.has(next.id))queue.push(next);
-  }
- }
- return false
-}
 const types={link:'Соединение портов',vlan:'Создана VLAN',access:'Порт доступа в VLAN',trunk:'VLAN разрешена на транке',ip:'Адрес и префикс',ping:'Связь между узлами',name:'Имя устройства',up:'Состояние порта'};
 function passesTest(t){
  const a=device(t.a),b=device(t.b);if(!a)return false;
  const c=pcfg(a,t.p);
+ if(Object.hasOwn(moreTypes,t.kind))return extraCheck(t,a,b);
  switch(t.kind){
  case 'link':{let e=edgeAt(a.id,t.p);return !!e&&hit(e,t.b,t.q)}
  case 'vlan':return a.vlans.includes(t.v);
@@ -132,6 +150,7 @@ function score(){
 }
 function condition(t){
  const a=device(t.a),b=device(t.b);if(!a||(['link','ping'].includes(t.kind)&&!b))return 'Устройство удалено';
+ if(Object.hasOwn(moreTypes,t.kind))return extraLabel(t,a,b);
  const label=a.name+' '+port(a,t.p),v='VLAN '+t.v;
  return {link:label+' ↔ '+b?.name+' '+(b?port(b,t.q):''),vlan:a.name+' · '+v,access:label+' · access '+v,trunk:label+' · trunk '+v,ip:a.name+' · '+t.value,ping:a.name+' ↔ '+b?.name+' · ping',name:a.name+' → '+t.value,up:label+' · '+t.value}[t.kind]
 }
@@ -166,7 +185,7 @@ function persist(){
  try{localStorage.setItem(STORAGE,JSON.stringify({vendor,projects}));return true}catch{offlineWarning=true;return false}
 }
 function load(){
- try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&['c','h'].includes(s.vendor)){vendor=s.vendor;for(const v of ['c','h'])if(s.projects[v]){validate(s.projects[v].lab);validate(s.projects[v].initial);projects[v]=s.projects[v]}}}catch{projects={}}
+ try{const s=JSON.parse(localStorage.getItem(STORAGE));if(s&&['c','h'].includes(s.vendor)){vendor=s.vendor;for(const v of ['c','h'])if(s.projects[v]){validate(s.projects[v].lab,v);validate(s.projects[v].initial,v);projects[v]=s.projects[v]}}}catch{projects={}}
  lab=projects[vendor]?.lab||demo(vendor);initial=projects[vendor]?.initial||cp(lab);
 }
 function remember(){past.push(cp({lab,initial}));if(past.length>60)past.shift();future=[]}
@@ -175,19 +194,19 @@ function undo(back){
  if(!from.length)return;
  to.push(cp({lab,initial}));({lab,initial}=from.pop());sessions={};termId=null;sel=null;pending=null;expanded=-1;render()
 }
-function validate(l){
+function validate(l,v=vendor){
  const ok=b=>{if(!b)throw Error('Файл содержит неверные данные')},str=(s,n)=>typeof s==='string'&&s.length<=n;
  ok(str(l.title,90)&&Array.isArray(l.nodes)&&l.nodes.length<=100&&Array.isArray(l.edges)&&l.edges.length<=1500&&Number.isSafeInteger(l.seq)&&l.seq>0&&l.seq<1e8);
  let by=new Map(),taken=new Set();
  for(const d of l.nodes){
-  ok(d&&Number.isInteger(d.id)&&d.id>0&&d.id<l.seq&&!by.has(d.id)&&['sw','book','pc','srv'].includes(d.kind)&&str(d.name,32)&&/^[\p{L}\d._-]+$/u.test(d.name)&&[d.x,d.y].every(x=>Number.isFinite(x)&&Math.abs(x)<50000));
-  ok((sw(d)?[24,48]:[0]).includes(d.n)&&Array.isArray(d.vlans)&&d.vlans.every(vlanOk)&&d.vlans.includes(1)&&Number.isInteger(d.bits)&&d.bits>0&&d.bits<=30&&(d.ip===''||validIP(d.ip,d.bits)));
+  ok(d&&Number.isInteger(d.id)&&d.id>0&&d.id<l.seq&&!by.has(d.id)&&['sw','book','pc','srv','rt','isp','ac','ap'].includes(d.kind)&&str(d.name,32)&&/^[\p{L}\d._-]+$/u.test(d.name)&&[d.x,d.y].every(x=>Number.isFinite(x)&&Math.abs(x)<50000));
+  checkExtra(d,v,ok);ok((sw(d)?[24,48]:d.kind==='rt'?[2,3]:[0]).includes(d.n)&&Array.isArray(d.vlans)&&d.vlans.every(vlanOk)&&d.vlans.includes(1)&&Number.isInteger(d.bits)&&d.bits>0&&d.bits<=30&&(d.ip===''||validIP(d.ip,d.bits)));
   ok(d.cfg&&typeof d.cfg==='object'&&!Array.isArray(d.cfg));
   for(const [p,c] of Object.entries(d.cfg))ok(sw(d)&&ports(d).includes(+p)&&+p>0&&vlanOk(c.vlan)&&['access','trunk'].includes(c.mode)&&typeof c.up==='boolean'&&(c.allow==='*'||Array.isArray(c.allow)&&c.allow.every(vlanOk)));
   by.set(d.id,d)
  }
  for(const e of l.edges){
-  const a=by.get(e.a),b=by.get(e.b);ok(a&&b&&a!==b&&ports(a).includes(e.p)&&ports(b).includes(e.q)&&ptype(a,e.p)===e.k&&ptype(b,e.q)===e.k&&(e.k!=='co'||sw(a)!==sw(b)));
+  const a=by.get(e.a),b=by.get(e.b);ok(a&&b&&a!==b&&ports(a).includes(e.p)&&ports(b).includes(e.q)&&ptype(a,e.p,v)===e.k&&ptype(b,e.q,v)===e.k&&(e.k!=='co'||managed(a)!==managed(b)));
   for(const k of [e.a+'-'+e.p,e.b+'-'+e.q]){ok(!taken.has(k));taken.add(k)}
  }
  ok(Array.isArray(l.zones)&&l.zones.length<12&&l.zones.every(z=>str(z.label,32)&&str(z.sub,32)&&Array.isArray(z.ids)&&z.ids.every(Number.isInteger)));
@@ -197,18 +216,394 @@ function validate(l){
   for(const t of r.tests){
    ok(Object.hasOwn(types,t.kind)&&Number.isInteger(t.a)&&[t.p,t.b,t.q,t.v].every(x=>x===undefined||Number.isInteger(x))&&(t.value===undefined||str(t.value,64)));
    const a=by.get(t.a),b=by.get(t.b);
+   if(['static','learned','ifip'].includes(t.kind))ok(typeof t.value==='string'&&parsePrefix(t.value,t.kind==='ifip')&&(!a||router(a))&&(t.kind!=='static'||isUnicast(t.via)));
+   if(t.kind==='ospf')ok((!a||router(a))&&(!b||router(b)));
    if(['vlan','access','trunk'].includes(t.kind))ok(vlanOk(t.v)&&(!a||sw(a)));
-   if(['access','trunk','up'].includes(t.kind)&&a)ok(t.p>0&&sw(a)&&ports(a).includes(t.p));
-   if(t.kind==='link'&&a&&b)ok(a!==b&&ports(a).includes(t.p)&&ports(b).includes(t.q)&&ptype(a,t.p)===ptype(b,t.q));
+   if(['access','trunk','up'].includes(t.kind)&&a)ok(t.p>0&&(sw(a)||t.kind==='up'&&router(a))&&ports(a).includes(t.p));
+   if(t.kind==='link'&&a&&b)ok(a!==b&&ports(a).includes(t.p)&&ports(b).includes(t.q)&&ptype(a,t.p,v)===ptype(b,t.q,v));
   }
  }
  return l
+}
+
+// Layer 3 device profiles. Only the training ports are exposed.
+const router=d=>d?.kind==='rt'||d?.kind==='isp',ctrl=d=>d?.kind==='ac',ap=d=>d?.kind==='ap';
+const chassis=d=>sw(d)||router(d)||ctrl(d),managed=d=>chassis(d)||ap(d);
+const client=d=>['pc','book'].includes(d?.kind);
+const profile=(d,v=vendor)=>d.kind==='isp'?['ISP Edge',4,2]:ctrl(d)?[v==='c'?'Catalyst 9800-L':'AC6508',1,0]:ap(d)?[v==='c'?'Catalyst 9115AX':'AirEngine 5761-11',1,0]:v==='c'?(d.n===2?['ISR 4321',2,0]:['ISR 4331',2,1]):(d.n===2?['AR6121E',2,1]:['AR6140E',5,4]);
+const rport=()=>({ip:'',bits:24,up:true,area:null,cost:1,passive:false,relay:''});
+const rports=d=>Object.keys(d.l3.ifs).map(Number);
+function extendNode(d,v=vendor){
+ if(router(d)){
+  const [,a,b]=profile(d,v);
+  d.l3={ifs:Object.fromEntries(range(a+b).map(i=>[i,rport()])),rid:'',pid:1,routes:[],pools:[],dhcp:true};
+ }
+ if(ap(d)||ctrl(d))d.air={ssid:'NSCP-Lab',key:'',ctrl:0,on:true,channel:6};
+ return d
+}
+const ipText=n=>[24,16,8,0].map(b=>(n>>>b)&255).join('.');
+const ipOK=x=>typeof x==='string'&&/^(?:0|[1-9]\d{0,2})(?:\.(?:0|[1-9]\d{0,2})){3}$/.test(x)&&x.split('.').every(s=>+s<256);
+const isUnicast=x=>ipOK(x)&&+x.split('.')[0]>0&&+x.split('.')[0]<224&&!x.startsWith('127.');
+const baseIP=(ip,bits)=>Math.floor(intIP(ip)/2**(32-bits))*2**(32-bits);
+const sameNet=(ip,other,bits)=>baseIP(ip,bits)===baseIP(other,bits);
+const maskText=bits=>ipText(2**32-2**(32-bits));
+function readBits(s,wild=false){
+ if(/^\d+$/.test(String(s)))return +s;
+ if(!ipOK(s))return -1;
+ const num=wild?4294967295-intIP(s):intIP(s);
+ return range(33).map(i=>i-1).find(n=>intIP(maskText(n))===num)??-1
+}
+function parsePrefix(x,address=false){
+ const [ip,p,...rest]=x.trim().split('/'),bits=readBits(p);
+ if(rest.length||!ipOK(ip)||!Number.isInteger(bits)||bits<0||bits>32||address&&!validIP(ip,bits)||!address&&baseIP(ip,bits)!==intIP(ip))return null;
+ return {ip,bits}
+}
+const parseArea=s=>String(s).trim()===''?null:ipOK(s)?intIP(s):/^\d+$/.test(s)&&Number(s)<=4294967295?Number(s):NaN;
+const subnetStr=r=>ipText(baseIP(r.ip,r.bits))+'/'+r.bits;
+const routeSpecOK=t=>t&&ipOK(t.ip)&&Number.isInteger(t.bits)&&t.bits>=0&&t.bits<=32&&intIP(t.ip)===baseIP(t.ip,t.bits)&&isUnicast(t.via);
+function poolOK(t){
+ if(!t||typeof t.name!=='string'||!/^[\p{L}\d_.-]{1,30}$/u.test(t.name)||!Array.isArray(t.except)||t.except.length>100||!t.except.every(x=>Array.isArray(x)&&x.length===2&&x.every(ipOK)&&intIP(x[1])>=intIP(x[0])))return false;
+ if(!t.ip)return t.ip===''&&(!t.gw||isUnicast(t.gw))&&(!t.dns||isUnicast(t.dns));
+ return ipOK(t.ip)&&Number.isInteger(t.bits)&&t.bits>=1&&t.bits<=30&&baseIP(t.ip,t.bits)===intIP(t.ip)&&(!t.gw||validIP(t.gw,t.bits)&&sameNet(t.ip,t.gw,t.bits))&&(!t.dns||isUnicast(t.dns))&&(!t.from||validIP(t.from,t.bits)&&sameNet(t.ip,t.from,t.bits))&&(!t.to||validIP(t.to,t.bits)&&sameNet(t.ip,t.to,t.bits))&&(!t.from||!t.to||intIP(t.from)<=intIP(t.to))
+}
+const newPool=name=>({name,ip:'',bits:24,gw:'',from:'',to:'',dns:'',except:[]});
+function checkExtra(d,v,ok){
+ const bool=x=>typeof x==='boolean',str=(x,n)=>typeof x==='string'&&x.length<=n;
+ if(d.gw)ok(isUnicast(d.gw));if(d.dns)ok(isUnicast(d.dns));if(d.auto!=null)ok(bool(d.auto));
+ if(router(d)){
+  const r=d.l3,[,c,f]=profile(d,v);
+  ok(r&&r.ifs&&Object.keys(r.ifs).length===c+f&&(!r.rid||isUnicast(r.rid))&&Number.isInteger(r.pid)&&r.pid>=1&&r.pid<=65535&&bool(r.dhcp));
+  for(const p of range(c+f)){
+   const t=r.ifs[p];ok(t&&bool(t.up)&&bool(t.passive)&&Number.isInteger(t.cost)&&t.cost>=1&&t.cost<=65535&&(t.area===null||Number.isInteger(t.area)&&t.area>=0&&t.area<=4294967295)&&(!t.relay||isUnicast(t.relay))&&(t.ip===''||validIP(t.ip,t.bits)))
+  }
+  if(r.except!==undefined)ok(poolOK({...newPool('tmp'),except:r.except}));
+  ok(Array.isArray(r.routes)&&r.routes.length<=128&&r.routes.every(routeSpecOK)&&Array.isArray(r.pools)&&r.pools.length<=32&&r.pools.every(poolOK))
+ }
+ if(ap(d)||ctrl(d)){const a=d.air;ok(a&&str(a.ssid,32)&&str(a.key,63)&&bool(a.on)&&Number.isInteger(a.ctrl)&&Number.isInteger(a.channel)&&a.channel>=1&&a.channel<=13)}
+ if(d.wifi)ok(client(d)&&Number.isInteger(d.wifi.ap)&&str(d.wifi.ssid,32)&&str(d.wifi.key,63));
+}
+// Compute cable broadcast domains, switch VLANs, and wireless associations.
+let sim;
+function simulate(){
+ const parent=new Map(),media=new Map(),air=new Map(),sessions=[],interfaces=[],routes=new Map(),neighbors=new Map(),leases=new Map(),routers=lab.nodes.filter(router);
+ function root(x){let y=x;while(parent.has(y))y=parent.get(y);if(y!==x)parent.set(x,y);return y}
+ function join(x,y){const a=root(x),b=root(y);if(a!==b)parent.set(a,b)}
+ const key=(d,p)=>d.id+'@'+p;
+ const domain=(d,p=0)=>media.has(key(d,p))?root(media.get(key(d,p))):null;
+ for(const e of lab.edges){
+  if(e.k==='co'||!enabled(e))continue;
+  const a=device(e.a),b=device(e.b),x=pcfg(a,e.p),y=pcfg(b,e.q);
+  if(sw(a)&&sw(b)){
+   if(x.mode!==y.mode)continue;
+   for(const v of a.vlans)if(passes(a,e.p,v)&&passes(b,e.q,v))join(key(a,v),key(b,v));
+  }else if(sw(a)||sw(b)){
+   const [s,p,c,h,q]=sw(a)?[a,e.p,x,b,e.q]:[b,e.q,y,a,e.p];
+   if(c.mode==='access'&&passes(s,p,c.vlan))media.set(key(h,q),key(s,c.vlan))
+  }else{
+   media.set(key(a,e.p),key(a,e.p));media.set(key(b,e.q),key(a,e.p))
+  }
+ }
+ for(const a of lab.nodes.filter(ap)){
+  const w=device(a.air.ctrl),managedMode=!!a.air.ctrl,net=domain(a);
+  let reason='';
+  if(!a.air.on)reason='Радиомодуль выключен';
+  else if(!net)reason='Нет соединения с сетью';
+  else if(managedMode&&(!ctrl(w)||!w.air.on||domain(w)!==net))reason='Контроллер недоступен в этом сегменте';
+  const config=managedMode&&ctrl(w)?w.air:a.air;
+  air.set(a.id,{reason,config,net})
+ }
+ for(const h of lab.nodes.filter(client)){
+  if(!h.wifi)continue;
+  media.delete(key(h,0));
+  const a=device(h.wifi.ap),radio=air.get(h.wifi.ap);
+  let reason=!radio?'Нет точки доступа':radio.reason;
+  if(!reason&&h.wifi.ssid!==radio.config.ssid)reason='Неверный SSID';
+  if(!reason&&h.wifi.key!==radio.config.key)reason='Неверный учебный ключ Wi-Fi';
+  if(!reason)media.set(key(h,0),radio.net);
+  sessions.push({h,a,reason})
+ }
+ const table=d=>routes.get(d.id),adj=d=>neighbors.get(d.id);
+ for(const d of routers){
+  routes.set(d.id,[]);neighbors.set(d.id,[]);
+  for(const p of rports(d)){
+   const cfg=d.l3.ifs[p],net=domain(d,p);if(!cfg.up||!net||!cfg.ip)continue;
+   const face={...cfg,d,p,net};interfaces.push(face);
+   table(d).push({type:'C',ip:ipText(baseIP(cfg.ip,cfg.bits)),bits:cfg.bits,face,cost:0,rank:0})
+  }
+ }
+ const faces=d=>interfaces.filter(f=>f.d===d);
+ const direct=(d,ip)=>faces(d).find(f=>sameNet(f.ip,ip,f.bits));
+ const routerId=d=>d.l3.rid||faces(d).map(f=>f.ip).sort((a,b)=>intIP(b)-intIP(a))[0]||'';
+ for(const d of routers)for(const r of d.l3.routes){
+  const face=direct(d,r.via);
+  if(face&&!faces(d).some(f=>f.ip===r.via))table(d).push({...r,type:'S',face,cost:0,rank:vendor==='c'?1:60})
+ }
+ for(const f of interfaces){
+  if(f.area===null||f.passive)continue;
+  for(const g of interfaces){
+   if(f.d===g.d||f.net!==g.net||g.passive||f.area!==g.area||f.ip===g.ip||f.bits!==g.bits||!sameNet(f.ip,g.ip,f.bits)||routerId(f.d)===routerId(g.d))continue;
+   adj(f.d).push({face:f,peer:g,area:f.area})
+  }
+ }
+ // Intra-area SPF. Edges carry local interface costs, stubs are advertised too.
+ for(const src of routers){
+  for(const area of new Set(adj(src).map(a=>a.area))){
+   const pending=[{d:src,cost:0,first:null}],seen=new Set();
+   while(pending.length){
+    pending.sort((a,b)=>a.cost-b.cost);
+    const {d,cost,first}=pending.shift();if(seen.has(d.id))continue;seen.add(d.id);
+    if(first)for(const f of faces(d)){
+     if(f.area!==area)continue;
+     table(src).push({type:'O',ip:ipText(baseIP(f.ip,f.bits)),bits:f.bits,via:first.peer.ip,face:first.face,cost:cost+f.cost,rank:vendor==='c'?110:10,area})
+    }
+    for(const step of adj(d))if(step.area===area&&!seen.has(step.peer.d.id))pending.push({d:step.peer.d,cost:cost+step.face.cost,first:first||step})
+   }
+  }
+  const sorted=table(src).sort((a,b)=>b.bits-a.bits||a.rank-b.rank||a.cost-b.cost),unique=new Set();
+  routes.set(src.id,sorted.filter(t=>{const s=subnetStr(t);if(unique.has(s))return false;unique.add(s);return true}))
+ }
+ const best=(d,ip)=>table(d).find(r=>sameNet(r.ip,ip,r.bits));
+ const lookup=(net,ip)=>{const matches=interfaces.filter(f=>f.net===net&&f.ip===ip);return matches.length===1?matches[0]:null};
+ function forward(start,target){
+  const hops=[],seen=new Set();
+  const fail=reason=>({ok:false,hops,reason});
+  let d=start;
+  while(d){
+   if(seen.has(d.id))return fail('Петля маршрутизации');seen.add(d.id);hops.push(d.name);
+   if(d===target.d)return {ok:true,hops};
+   const r=best(d,target.ip);if(!r)return fail('Нет маршрута на '+d.name);
+   if(r.type==='C'){
+    if(target.net!==r.face.net)return fail('Узел находится в другом сегменте');
+    hops.push(target.d.name);return {ok:true,hops}
+   }
+   const next=lookup(r.face.net,r.via);
+   if(!next)return fail('Сосед '+r.via+' недоступен с '+d.name);
+   d=next.d
+  }
+  return fail('Шлюз недоступен')
+ }
+ const endpoints=lab.nodes.filter(d=>!router(d)&&!sw(d));
+ const present=new Set([...interfaces.map(f=>f.ip),...endpoints.filter(d=>!d.auto&&d.ip).map(d=>d.ip)]);
+ for(const h of endpoints){
+  if(!h.auto)continue;
+  const net=domain(h),old=h.ip;h.ip='';h.gw='';h.dns='';
+  if(!net||h.released)continue;
+  for(const gateway of interfaces.filter(f=>f.net===net)){
+   let server=gateway.d;
+   if(gateway.relay){
+    const peer=interfaces.find(f=>f.ip===gateway.relay);
+    if(!peer||!forward(gateway.d,peer).ok||!forward(peer.d,gateway).ok)continue;
+    server=peer.d
+   }
+   if(!server.l3.dhcp)continue;
+   const pool=server.l3.pools.find(t=>t.ip&&t.bits===gateway.bits&&sameNet(t.ip,gateway.ip,t.bits));if(!pool)continue;
+   const lo=pool.from?intIP(pool.from):intIP(pool.ip)+1,hi=pool.to?intIP(pool.to):intIP(pool.ip)+2**(32-pool.bits)-2;
+   const free=n=>n>=lo&&n<=hi&&!present.has(ipText(n))&&pool.gw!==ipText(n)&&!pool.except.some(([a,b])=>n>=intIP(a)&&n<=intIP(b));
+   let n=old&&free(intIP(old))?intIP(old):lo;
+   for(let attempts=0;attempts<250&&n<=hi&&!free(n);attempts++){
+    const skip=pool.except.find(([a,b])=>n>=intIP(a)&&n<=intIP(b));n=skip?intIP(skip[1])+1:n+1
+   }
+   if(!free(n))continue;
+   h.ip=ipText(n);h.bits=pool.bits;h.gw=pool.gw||gateway.ip;h.dns=pool.dns||'';present.add(h.ip);
+   leases.set(h.id,{h,server,pool,gateway});break
+  }
+ }
+ const all=[...interfaces,...endpoints.filter(d=>d.ip).map(d=>({d,ip:d.ip,bits:d.bits,net:domain(d)}))];
+ function travel(a,b){
+  if(!a.net||!b.net)return {ok:false,hops:[],reason:'Нет канала связи'};
+  if(router(a.d))return forward(a.d,b);
+  const hops=[a.d.name];
+  if(sameNet(a.ip,b.ip,a.bits)){
+   if(a.net!==b.net)return {ok:false,hops,reason:'Проверьте VLAN и порты доступа'};
+   return {ok:true,hops:[...hops,b.d.name]}
+  }
+  const gw=a.d.gw&&sameNet(a.ip,a.d.gw,a.bits)&&lookup(a.net,a.d.gw);
+  if(!gw)return {ok:false,hops,reason:'Шлюз не задан или недоступен'};
+  const result=forward(gw.d,b);result.hops.unshift(a.d.name);return result
+ }
+ function trace(src,target){
+  const fail=reason=>({ok:false,hops:[],reason});
+  const dest=typeof target==='string'?all.find(x=>x.ip===target||x.d.name.toLowerCase()===target.toLowerCase()):all.find(x=>x.d===target);
+  if(!dest||!src)return fail('Узел не найден или нет IP-адреса');
+  const start=router(src)?best(src,dest.ip)?.face||faces(src)[0]:all.find(x=>x.d===src);
+  if(!start)return fail('У источника нет активного IP-адреса');
+  if([start,dest].some(x=>all.some(y=>y!==x&&y.ip===x.ip&&x.net===y.net)))return fail('Конфликт IP-адресов');
+  if(src===dest.d)return {ok:true,hops:[src.name],ip:dest.ip};
+  const result=travel(start,dest);if(!result.ok)return result;
+  const back=travel(dest,start);if(!back.ok)return {...result,ok:false,reason:'Обратный путь · '+back.reason};
+  return {...result,ip:dest.ip}
+ }
+ return {domain,trace,interfaces,routes,table,adj,air,sessions,leases,routerId,faces}
+}
+function ping(a,b){return !!(a&&b&&a.id!==b.id&&sim?.trace(a,b).ok)}
+function traceOutput(d,target,trace=false){
+ const r=sim.trace(d,target),path=r.hops.join(' → ');
+ return (trace||!r.ok?path+(path?'\n':''):'')+(r.ok?'Reply from '+r.ip+'   •   4/4   •   Потерь 0%':'Узел недоступен. '+r.reason+'.')
+}
+
+function l3Prompt(d,s){
+ const c=vendor==='c',r=d.l3;
+ if(c)return d.name+({user:'>',exec:'#',conf:'(config)#',int:'(config-if)#',ospf:'(config-router)#',pool:'(dhcp-config)#'}[s.mode]||'#');
+ const labels={int:'-'+port(d,s.p),ospf:'-ospf-'+r.pid,area:'-ospf-'+r.pid+'-area-'+ipText(s.area),pool:'-ip-pool-'+s.pool};
+ return s.mode==='user'?'<'+d.name+'>':'['+d.name+(labels[s.mode]||'')+']'
+}
+function l3Help(){
+ return vendor==='c'?`enable   configure terminal   hostname R1
+interface Gi0/0/0   ip address 10.0.0.1 255.255.255.0
+no shutdown   shutdown   exit   end
+ip route 0.0.0.0 0.0.0.0 10.0.0.2   no ip route ...
+router ospf 1   router-id 1.1.1.1   network 10.0.0.0 0.0.0.255 area 0
+ip ospf 1 area 0   ip ospf cost 10   passive-interface Gi0/0/0
+ip dhcp excluded-address 10.0.0.1 10.0.0.9
+ip dhcp pool LAN   network 10.0.0.0 255.255.255.0
+default-router 10.0.0.1   dns-server 10.0.0.2   ip helper-address 10.0.0.2
+show ip interface brief   show ip route   show ip ospf neighbor
+show ip dhcp binding   show running-config   ping   traceroute`:
+`system-view   sysname R1   interface GE0/0/0
+ip address 10.0.0.1 24   undo shutdown   shutdown   quit   return
+ip route-static 0.0.0.0 0 10.0.0.2   undo ip route-static ...
+ospf 1 router-id 1.1.1.1   area 0   network 10.0.0.0 0.0.0.255
+ospf enable 1 area 0   ospf cost 10   silent-interface GE0/0/0
+dhcp enable   ip pool LAN   network 10.0.0.0 mask 24
+gateway-list 10.0.0.1   dns-list 10.0.0.2   excluded-ip-address 10.0.0.1 10.0.0.9
+dhcp select global   dhcp select relay   dhcp relay server-ip 10.0.0.2
+display ip interface brief   display ip routing-table   display ospf peer brief
+display ip pool   display current-configuration   ping   tracert`
+}
+function routeListing(d){
+ const rows=sim.table(d).map(t=>[t.type,subnetStr(t).padEnd(19),(t.via||'direct').padEnd(16),port(d,t.face.p).padEnd(12),t.cost].join('  '));
+ return ['C · connected    S · static    O · OSPF','   Destination          Next hop          Interface     Cost',...rows,...(!rows.length?['Нет активных маршрутов']:[])].join('\n')
+}
+function neighborList(d){
+ return ['Router ID        Peer             Interface     Area      State',...sim.adj(d).map(({face,peer,area})=>[sim.routerId(peer.d).padEnd(15),peer.ip.padEnd(15),port(d,face.p).padEnd(12),String(area).padEnd(8),'FULL'].join('  ')),...(!sim.adj(d).length?['Соседей нет']:[])].join('\n')
+}
+function l3Config(d){
+ const r=d.l3,c=vendor==='c';
+ const lines=[(c?'hostname ':'sysname ')+d.name];
+ for(const p of rports(d)){
+  const f=r.ifs[p];lines.push('interface '+port(d,p));
+  if(f.ip)lines.push(' ip address '+f.ip+' '+maskText(f.bits));
+  if(f.area!==null)lines.push(' '+(c?'ip ospf ':'ospf enable ')+r.pid+' area '+f.area);
+  if(f.cost!==1)lines.push(' '+(c?'ip ospf':'ospf')+' cost '+f.cost);
+  if(f.relay)lines.push(' '+(c?'ip helper-address ':'dhcp relay server-ip ')+f.relay);
+  if(!f.up)lines.push(' shutdown');
+ }
+ if(r.rid||rports(d).some(p=>r.ifs[p].area!==null))lines.push((c?'router ospf ':'ospf ')+r.pid+(r.rid?(c?'\n router-id ':' router-id ')+r.rid:''));
+ for(const p of rports(d))if(r.ifs[p].passive)lines.push(' '+(c?'passive-interface ':'silent-interface ')+port(d,p));
+ for(const t of r.routes)lines.push((c?'ip route ':'ip route-static ')+t.ip+' '+maskText(t.bits)+' '+t.via);
+ for(const t of r.pools){
+  lines.push((c?'ip dhcp pool ':'ip pool ')+t.name);if(t.ip)lines.push(' network '+t.ip+(c?' ':' mask ')+maskText(t.bits));
+  if(t.gw)lines.push(' '+(c?'default-router ':'gateway-list ')+t.gw);
+  if(t.dns)lines.push(' '+(c?'dns-server ':'dns-list ')+t.dns)
+ }
+ return lines.join('\n')
+}
+function routeCLI(d,s,line){
+ const r=d.l3,c=vendor==='c',m=s.mode,iface=r.ifs[s.p],q=line.toLowerCase();
+ const bad='Проверьте команду и режим. Введите ? для справки.';
+ const go=(mode)=>{s.mode=mode;return ''};
+ const change=fn=>{remember();fn();sim=simulate();return ''};
+ const index=text=>{const hit=text.match(c?/^(?:gi|gig|gigabitethernet)\s*0\/0\/(\d+)$/:/^(?:ge|gigabitethernet|xge)\s*0\/0\/(\d+)$/);return hit&&+hit[1]+1};
+ let t;
+ const sh=c?q.replace(/^do /,'').replace(/^sh /,'show '):q.replace(/^dis /,'display ');
+ if(sh===(c?'show ip route':'display ip routing-table'))return routeListing(d);
+ if(sh===(c?'show ip ospf neighbor':'display ospf peer brief')||!c&&sh==='display ospf peer')return neighborList(d);
+ if(sh===(c?'show ip dhcp binding':'display ip pool')||(!c&&sh==='display dhcp server ip-in-use')){
+  return ['Pools · '+r.pools.map(t=>t.name+' '+(t.ip?subnetStr(t):'—')).join(', '),'Address           Client          Pool',...[...sim.leases.values()].filter(l=>l.server===d).map(l=>l.h.ip.padEnd(18)+l.h.name.padEnd(16)+l.pool.name)].join('\n')
+ }
+ if(sh===(c?'show running-config':'display current-configuration')||c&&sh==='show run')return l3Config(d);
+ if([c?'show ip interface brief':'display ip interface brief',c?'show ip int brief':'display interface brief'].includes(sh))return ['Interface     IP address          Link    OSPF area',...rports(d).map(p=>{const f=r.ifs[p];return port(d,p).padEnd(14)+(f.ip?f.ip+'/'+f.bits:'unassigned').padEnd(20)+(!f.up?'admin':enabled(edgeAt(d.id,p))?'up':'down').padEnd(8)+(f.area??'—')})].join('\n');
+ if(c&&/^(en|enable)$/.test(q)&&m==='user')return go('exec');
+ if(c&&m==='exec'&&/^(conf|configure) (t|terminal)$/.test(q)||!c&&m==='user'&&/^(sys|system-view)$/.test(q))return go('conf');
+ if(q===(c?'exit':'quit'))return go(m==='area'?'ospf':['int','pool','ospf'].includes(m)?'conf':c&&m==='conf'?'exec':'user');
+ if(q===(c?'end':'return')&&m!=='user')return go(c?'exec':'user');
+ if(c&&m==='exec'&&['write','write memory','copy running-config startup-config'].includes(q)||!c&&q==='save')return persist()?'Сохранено в браузере.':'Скачайте проект для сохранения.';
+ if(['user','exec'].includes(m))return bad;
+ if(q.startsWith(c?'hostname ':'sysname ')){
+  const name=line.slice(line.indexOf(' ')+1);if(!validName(name,d))return 'Имя занято или неверно.';return change(()=>d.name=name)
+ }
+ if(t=q.match(/^(?:int|interface) (.+)$/)){
+  const p=index(t[1]);if(!r.ifs[p])return 'Интерфейс отсутствует на этой модели.';
+  s.p=p;return go('int')
+ }
+ const undo=q.startsWith(c?'no ':'undo '),cmd=undo?q.slice(c?3:5):q;
+ if(t=cmd.match(c?/^ip route (\S+) (\S+) (\S+)$/:/^ip route-static (\S+) (\S+) (\S+)$/)){
+  const row={ip:t[1],bits:readBits(t[2]),via:t[3]};if(!routeSpecOK(row))return 'Неверная сеть, маска или следующий узел.';
+  return change(()=>{r.routes=r.routes.filter(x=>subnetStr(x)!==subnetStr(row)||x.via!==row.via);if(!undo)r.routes.push(row)})
+ }
+ if(t=cmd.match(c?/^router ospf (\d+)$/:/^ospf(?: (\d+))?(?: router-id (\S+))?$/)){
+  if(m==='int'&&cmd.startsWith('ospf ')&&!t[1])return bad;
+  if(t[1]&&(+t[1]<1||+t[1]>65535)||t[2]&&!isUnicast(t[2]))return bad;
+  return change(()=>{r.pid=+(t[1]||1);if(undo){for(const f of Object.values(r.ifs))f.area=null;r.rid='';go('conf')}else{r.rid=t[2]||r.rid;go('ospf')}})
+ }
+ if(c&&m==='ospf'&&(t=cmd.match(/^router-id (\S+)$/))&&isUnicast(t[1]))return change(()=>r.rid=undo?'':t[1]);
+ if(!c&&['ospf','area'].includes(m)&&(t=q.match(/^area (\S+)$/))&&Number.isInteger(parseArea(t[1]))){s.area=parseArea(t[1]);return go('area')}
+ if((c&&m==='ospf'||!c&&m==='area')&&(t=cmd.match(c?/^network (\S+) (\S+) area (\S+)$/:/^network (\S+) (\S+)$/))){
+  const area=c?parseArea(t[3]):s.area;if(!ipOK(t[1])||!ipOK(t[2])||!Number.isInteger(area))return bad;
+  const mask=~intIP(t[2]),matches=Object.values(r.ifs).filter(f=>f.ip&&(intIP(f.ip)&mask)===(intIP(t[1])&mask));
+  if(!matches.length)return 'Сначала назначьте адрес подходящему интерфейсу.';
+  return change(()=>matches.forEach(f=>f.area=undo?null:area))
+ }
+ if(m==='ospf'&&(t=cmd.match(c?/^passive-interface (.+)$/:/^silent-interface (.+)$/))){
+  const f=r.ifs[index(t[1])];if(!f)return bad;
+  return change(()=>f.passive=!undo)
+ }
+ if(cmd===(c?'service dhcp':'dhcp enable'))return change(()=>r.dhcp=!undo);
+ if(t=cmd.match(c?/^ip dhcp pool (\S+)$/:/^ip pool (\S+)$/)){
+  const name=line.split(' ').at(-1);if(!/^[\p{L}\d_.-]{1,30}$/u.test(name))return bad;
+  return change(()=>{
+   if(undo){r.pools=r.pools.filter(t=>t.name!==name);go('conf');return}
+   if(!r.pools.some(t=>t.name===name)){const p=newPool(name);p.except=cp(r.except||[]);r.pools.push(p)}
+   s.pool=name;go('pool')
+  })
+ }
+ if(t=cmd.match(c?/^ip dhcp excluded-address (\S+)(?: (\S+))?$/:/^excluded-ip-address (\S+)(?: (\S+))?$/)){
+  const pair=[t[1],t[2]||t[1]];if(!pair.every(ipOK)||intIP(pair[0])>intIP(pair[1]))return bad;
+  const list=c?[r,...r.pools]:r.pools.filter(p=>p.name===s.pool);if(!list.length)return bad;
+  return change(()=>list.forEach(obj=>{obj.except=(obj.except||[]).filter(x=>x.join()!==pair.join());if(!undo)obj.except.push(pair)}))
+ }
+ if(m==='pool'){
+  const pool=r.pools.find(p=>p.name===s.pool);if(!pool)return bad;
+  let delta;
+  if(t=q.match(c?/^network (\S+) (\S+)$/:/^network (\S+) mask (\S+)$/))delta={ip:t[1],bits:readBits(t[2])};
+  else if(t=q.match(c?/^default-router (\S+)$/:/^gateway-list (\S+)$/))delta={gw:t[1]};
+  else if(t=q.match(c?/^dns-server (\S+)$/:/^dns-list (\S+)$/))delta={dns:t[1]};
+  if(!delta||!poolOK({...pool,...delta}))return 'Проверьте сеть и параметры пула.';
+  return change(()=>Object.assign(pool,delta))
+ }
+ if(m!=='int'||!iface)return bad;
+ if(cmd==='shutdown')return change(()=>iface.up=undo);
+ if(undo&&cmd.startsWith('ip address'))return change(()=>iface.ip='');
+ if(t=q.match(/^ip address (\S+) (\S+)$/)){
+  const prefix=parsePrefix(t[1]+'/'+t[2],true);if(!prefix)return 'Недопустимый IPv4 или маска.';
+  if(Object.values(r.ifs).some(f=>f!==iface&&f.ip===prefix.ip))return 'Этот адрес уже назначен.';
+  return change(()=>Object.assign(iface,prefix))
+ }
+ if(t=cmd.match(c?/^ip ospf (\d+) area (\S+)$/:/^ospf enable (\d+) area (\S+)$/)){
+  const area=parseArea(t[2]);if(!Number.isInteger(area)||+t[1]<1||+t[1]>65535)return bad;
+  return change(()=>{r.pid=+t[1];iface.area=undo?null:area})
+ }
+ if(t=cmd.match(c?/^ip ospf cost (\d+)$/:/^ospf cost (\d+)$/)){
+  if(+t[1]<1||+t[1]>65535)return bad;return change(()=>iface.cost=undo?1:+t[1])
+ }
+ if(!c&&['dhcp select global','dhcp select relay','dhcp select interface'].includes(cmd)){
+  if(cmd.endsWith('interface')&&!iface.ip)return 'Сначала настройте IP.';
+  return change(()=>{if(!cmd.endsWith('relay')||undo)iface.relay='';if(cmd.endsWith('interface')){
+   const name='IF'+s.p;r.pools=r.pools.filter(t=>t.name!==name);
+   if(!undo)r.pools.push({...newPool(name),ip:ipText(baseIP(iface.ip,iface.bits)),bits:iface.bits,gw:iface.ip})
+  }})
+ }
+ if(t=cmd.match(c?/^ip helper-address (\S+)$/:/^dhcp relay server-ip (\S+)$/)){
+  if(!isUnicast(t[1]))return bad;return change(()=>iface.relay=undo?'':t[1])
+ }
+ return bad
 }
 
 const logo=`<svg width="35" height="35" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#265bfa"/><path d="M9 24V11L27 25V12" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="9" cy="25" r="3.1" fill="#77f5fc"/><circle cx="27" cy="11" r="3.1" fill="#77f5fc"/></svg>`;
 const brand=v=>v==='c'?`<svg width="31" height="20" viewBox="0 0 40 24" stroke="#008abd" stroke-width="2.5" stroke-linecap="round">${[3,9,17,9,3,9,17,9,3].map((h,i)=>`<path d="M${2+i*4.5} ${13-h*.6}v${h}"/>`).join('')}</svg>`:`<svg width="23" height="20" viewBox="0 0 30 24" fill="#df2438">${range(8).map(i=>`<path transform="rotate(${(i-4.5)*21},15,21)" d="M15 19Q10 7 15 3Q20 8 15 19Z"/>`).join('')}</svg>`;
 let uid=0;
 function art(d){
+ if(router(d)||ap(d)||ctrl(d))return gearArt(d);
  const id='a'+uid++,hw=vendor==='h',deep=hw?'#6d8191':'#172e55';
  const grad=(n,arr,dir='0%')=>`<linearGradient id="${id+n}" x2="${dir}" y2="100%">${arr.map((x,i)=>`<stop offset="${i*100/(arr.length-1)}%" stop-color="${x}"/>`).join('')}</linearGradient>`;
  const defs=grad('top',hw?['#f8fdff','#bccadd','#e6eff8']:['#7896bc','#395581','#637fa8'],'95%')+grad('front',hw?['#fafcff','#c3d1dc','#a7b8c8']:['#425e80','#293f61','#1b304f'])+grad('pc',['#687c98','#294461','#10223c'],'80%')+grad('screen',['#63d9ff','#137bfd','#423adf'],'65%')+grad('silver',['#bccfe6','#8399b7','#e4eaf4'],'90%');
@@ -246,6 +641,7 @@ function plug(k){
 }
 const at=(x,y)=>`left:${x}px;top:${y}px;`;
 const dims=(d,p)=>{
+ if(router(d)||ctrl(d))return gearDims(d,p);
  if(!sw(d))return [p<0?143:55,71,39,29];
  if(p<0)return [140,70,35,27];
  const fo=p>d.n,j=fo?p-d.n-1:p-1,step=d.n===24?39:20;
@@ -254,18 +650,18 @@ const dims=(d,p)=>{
 let rackHeight=0;
 function rack(){
  let data={},y=0,rows='',paths='',pins={},nodes=lab.nodes;
- const panels=[...nodes.filter(sw),...nodes.filter(d=>!sw(d))];
+ const panels=[...nodes.filter(chassis),...nodes.filter(d=>!chassis(d))];
  function socket(d,p,left,top){
   const [x,y,w,h]=dims(d,p),k=ptype(d,p),e=edgeAt(d.id,p),lit=enabled(e),name=port(d,p);
   pins[d.id+'-'+p]=[x+left,y+top,w,h];const active=pending&&pending.id===d.id&&pending.p===p;
   const hint=d.name+' · '+name+(e?' ↔ '+other(e,d.id)[0].name+' '+port(...other(e,d.id)):' · '+(k==='co'?'Консоль':k==='fo'?'SFP':'RJ-45'));
-  return `<button title="${esc(hint)}" aria-label="${esc(hint)}" data-jack="${d.id},${p}" class="jack ${k} ${p%2===0?'below':''} ${e?'busy':''} ${active?'chosen':''} ${tool===k?'ready':''}" style="${at(x,y)}width:${w}px;height:${h}px;--wire:${colors[k]}"><small>${p===-1?name:p===0?'ETH 0':p}</small><i></i><b class="led ${e?lit?'lit':'dead':''}"></b>${e?'<span></span>':''}</button>`
+  return `<button title="${esc(hint)}" aria-label="${esc(hint)}" data-jack="${d.id},${p}" class="jack ${k} ${!chassis(d)||sw(d)?p%2===0?'below':'':'networkport'} ${e?'busy':''} ${active?'chosen':''} ${tool===k?'ready':''}" style="${at(x,y)}width:${w}px;height:${h}px;--wire:${colors[k]}"><small>${router(d)||ctrl(d)?name:p===-1?name:p===0?'ETH 0':p}</small><i></i><b class="led ${e?lit?'lit':'dead':''}"></b>${e?'<span></span>':''}</button>`
  }
  let pc=0;
  panels.forEach((d,i)=>{
-  const isSw=sw(d),x=isSw?0:pc%4*220,top=y,w=isSw?858:198;
+  const isSw=chassis(d),x=isSw?0:pc%4*220,top=y,w=isSw?858:198;
   const label=`<button class="rackname" data-open="${d.id}"><i class="status"></i>${esc(d.name)} <span>${esc(isSw?model(d):d.ip||model(d))}</span></button>`;
-  const face=isSw?`<div class="face ${vendor}"><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><div class="maker">${brand(vendor)}<b>${vendors[vendor]}</b></div><div class="lights">SYS <b></b><br>STAT <b></b></div><span class="sfp">SFP</span><span class="vents"></span></div>`:`<div class="face host"><span class="vents"></span><span class="vents"></span></div>`;
+  const face=isSw?`<div class="face ${vendor}"><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><div class="maker">${d.kind==='isp'?I('Network',22):brand(vendor)}<b>${d.kind==='isp'?'ISP':vendors[vendor]}</b></div><div class="lights">SYS <b></b><br>STAT <b></b></div>${faceExtra(d)}<span class="vents"></span></div>`:`<div class="face host ${ap(d)?'aphost':''}"><span class="vents"></span><span class="vents"></span></div>`;
   rows+=`<div class="rackrow ${isSw?'rackdevice':'rackhost'}" style="${at(x,top)}width:${w}px">${label}${face}${ports(d).map(p=>socket(d,p,x,top)).join('')}<button class="rackcli" data-cli="${d.id}" title="Открыть консоль">${I('SquareTerminal',17)}</button></div>`;
   data[d.id]=top;
   if(isSw)y+=208;else if(++pc%4===0||i===panels.length-1)y+=183
@@ -291,14 +687,58 @@ function rack(){
  return `<div id="rack" style="${at(-429,-rackHeight/2)}">${rows}<svg class="patches" width="858" height="${Math.max(y,0)}">${paths}</svg></div>`
 }
 
+function gearArt(d){
+ const id='gear'+uid++,hw=vendor==='h',isp=d.kind==='isp';
+ const body=hw?'#d9e5ef':'#2d4964';
+ const glyph=ctrl(d)||ap(d)?`<path d="M-25 0 Q0 -21 25 0 M-16 8Q0 -6 16 8 M-6 16Q0 10 6 16" stroke-width="6" fill="none" stroke-linecap="round"/>`:`<path d="M-8 -4h-23l8-7m-8 7 8 7M8 4h23l-8 7m8-7-8-7M-4 8v13l-7-6m7 6 7-6M4-8v-13l7 6m-7-6-7 6" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
+ const theme=isp?'#6264b7':hw?'#759bab':'#137cb7';
+ if(isp)return `<svg class="machine" viewBox="0 0 200 100"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#b9b1ff"/><stop offset="1" stop-color="#5967ca"/></linearGradient></defs><path d="M47 88C1 88 1 37 44 36C43 3 98-6 118 24C142 10 167 27 165 45C201 50 194 88 162 88Z" fill="#393c86" transform="translate(0 5)"/><path d="M47 88C1 88 1 37 44 36C43 3 98-6 118 24C142 10 167 27 165 45C201 50 194 88 162 88Z" fill="url(#${id})" stroke="#7479df" stroke-width="1.5"/><g transform="translate(102 53)" stroke="white">${glyph}</g></svg>`;
+ if(ap(d))return `<svg class="machine" viewBox="0 0 150 100"><defs><linearGradient id="${id}" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e5f1"/></linearGradient></defs><ellipse cx="75" cy="56" rx="59" ry="35" fill="#8197ad"/><ellipse cx="75" cy="50" rx="60" ry="35" fill="url(#${id})" stroke="#9eb5cb" stroke-width="2"/><g transform="translate(75 48) scale(.84 .73)" stroke="${theme}">${glyph}</g><path d="M66 79H84" stroke="#15ba8e" stroke-width="4" stroke-linecap="round"/></svg>`;
+ const [,cu,fo]=profile(d);
+ return `<svg class="machine" viewBox="0 0 200 90"><defs>
+ <linearGradient id="${id}top" x2=".7" y2="1"><stop stop-color="${hw?'#fff':'#648eb5'}"/><stop offset="1" stop-color="${hw?'#c4d2df':'#294869'}"/></linearGradient>
+ <linearGradient id="${id}front" x2="0" y2="1"><stop stop-color="${body}"/><stop offset="1" stop-color="${hw?'#9cabb9':'#182c42'}"/></linearGradient></defs>
+ <path d="M6 40L41 8H193L157 40Z" fill="url(#${id}top)" stroke="#657f97"/><path d="M157 40L193 8V45L157 80Z" fill="${hw?'#768da2':'#142e49'}"/>
+ <rect x="6" y="40" width="151" height="40" rx="2" fill="url(#${id}front)" stroke="#3b536a"/><path d="M7 42H156L192 10" stroke="white" opacity=".52" fill="none"/>
+ <g transform="matrix(.97 0 -.62 .52 98 24)" stroke="${hw?'#447389':'#f4faff'}">${glyph}</g>
+ <path d="M8 77H155" stroke="${hw?'#00a39f':'#0b9df4'}" stroke-width="3"/>
+ <g fill="#1a2c42" stroke="#5c7893">${range(2).map(i=>`<rect x="12" y="${36+i*12}" width="40" height="10" rx="1" fill="#21354c"/>`).join('')}</g><circle cx="59" cy="51" r="2" fill="#48e692"/><circle cx="59" cy="60" r="2" fill="#48e692"/>
+ ${range(cu+fo).map(i=>`<g transform="translate(${70+(i-1)%5*16} ${cu+fo>5&&i>5?61:46})"><rect width="13" height="12" fill="#0b121f" stroke="${i<=cu?'#92a4b6':'#eff5ff'}" stroke-width="1.7"/><path d="M2 3h9" stroke="#d2ab66" stroke-width="2"/><circle cx="10" cy="9" r="1" fill="#5bf69f"/></g>`).join('')}
+ <g transform="matrix(1 0 0 -.88 161 54)">${range(8).map(i=>`<rect x="${i*3.1}" y="0" width="1.5" height="15" rx=".6" fill="#07172a" opacity=".8"/>`).join('')}</g></svg>`
+}
+function gearDims(d,p){
+ if(p===-1)return [164,73,38,29];
+ if(ctrl(d))return [466,73,47,30];
+ const count=rports(d).length,step=Math.min(111,538/count);
+ return [517+step*(p-1-(count-1)/2),73,43,30]
+}
+function faceExtra(d){
+ if(sw(d))return '<span class="sfp">SFP</span>';
+ const n=router(d)?rports(d).length:1;
+ return `<div class="rackTitle">${esc(model(d))}</div><i class="slotbar"></i>${n<=4?'<div class="blankModule"><i></i><i></i></div>':''}${n<6?'<div class="blankModule right"><i></i><i></i></div>':''}`
+}
+function antennaWires(){
+ return sim.sessions.filter(s=>s.a).map(({h,a,reason})=>{
+  const col=reason?'#d79c9c':'#8057d9';
+  return `<svg class="logicalwire" overflow="visible" width="1" height="1"><path d="M${a.x} ${a.y} L${h.x} ${h.y}" stroke="${col}" stroke-dasharray="6 6" stroke-width="3" fill="none"/></svg><span class="linklabel airlabel" style="${at((a.x+h.x)/2,(a.y+h.y)/2-15)}">${I('Wifi',14)} ${reason?'OFF':'Wi-Fi'}</span>`
+ }).join('')
+}
+function catalogCards(card){
+ return `<h3>Маршрутизаторы</h3>${[2,3].map(n=>{const [title,c,f]=profile({kind:'rt',n});return card('rt',n,title,c+' × GE'+(f?' · '+f+' × SFP':''))}).join('')}${card('isp',0,'Провайдер','ISP · 4 GE + 2 SFP')}
+ <h3>Беспроводная сеть</h3>${card('ac',0,profile({kind:'ac'})[0],'Контроллер Wi-Fi')+card('ap',0,profile({kind:'ap'})[0],'Точка доступа')}`
+}
+
 const session=d=>sessions[d.id]??={mode:'user',history:[],lines:[],pos:0};
 function promptFor(d,s){
+ if(router(d))return l3Prompt(d,s);
  if(!sw(d))return d.name+'>';
  if(vendor==='h')return s.mode==='user'?'<'+d.name+'>':'['+d.name+({int:'-GigabitEthernet0/0/'+s.p,vlan:'-vlan'+s.v}[s.mode]||'')+']';
  return d.name+({user:'>',exec:'#',conf:'(config)#',int:'(config-if)#',vlan:'(config-vlan)#'}[s.mode])
 }
 function help(d){
- return !sw(d)?'ipconfig    ping <IPv4>    clear':vendor==='c'?`enable   configure terminal   hostname <имя>   vlan <ID>
+ if(router(d))return l3Help();
+ if(ctrl(d)||ap(d))return 'show wlan   display wlan   ipconfig   ping <IPv4>   traceroute <IPv4>';
+ return !sw(d)?'ipconfig   ipconfig /renew   ipconfig /release   ping <IPv4>   tracert <IPv4>   clear':vendor==='c'?`enable   configure terminal   hostname <имя>   vlan <ID>
 interface Gi1/0/1   switchport mode access|trunk
 switchport access vlan 10   switchport trunk allowed vlan add 10,20
 shutdown   no shutdown   exit   end   show vlan brief
@@ -325,12 +765,15 @@ function command(d,s,raw){
  const fail='Команда недоступна в этом режиме. Наберите ? для справки.';
  if(q==='?'||q==='help')return help(d);
  if(q==='clear'||q==='cls'){s.lines=[];return ''}
+ if(/^(ping|traceroute|tracert) \S+$/.test(q)&&!sw(d))return traceOutput(d,q.split(' ')[1],!q.startsWith('ping'));
+ if(router(d))return routeCLI(d,s,line);
  if(!sw(d)){
-  if(q==='ipconfig')return 'Ethernet 0   '+(d.ip?d.ip+'/'+d.bits:'адрес не задан')+'   '+(enabled(edgeAt(d.id,0))?'UP':'DOWN');
-  if(q.startsWith('ping ')){
-   const dest=lab.nodes.find(t=>t.ip===q.slice(5)||t.name.toLowerCase()===q.slice(5));
-   return ping(d,dest)?'Reply from '+dest.ip+'   •   4/4   •   Потерь 0%':'Узел недоступен. Проверьте IP, кабели и VLAN.'
-  }return fail
+  if((ap(d)||ctrl(d))&&['show wlan','display wlan'].includes(q))return radioInfo(d);
+  if(q==='ipconfig /renew'||q==='ipconfig /release'){
+   remember();d.auto=true;d.released=q.endsWith('release');sim=simulate();return d.released?'Адрес освобождён':d.ip?'DHCP · '+d.ip+'/'+d.bits+'   GW '+d.gw:'Сервер DHCP не ответил'
+  }
+  if(q==='ipconfig')return (d.wifi?'Wi-Fi  '+d.wifi.ssid:'Ethernet 0')+'   '+(d.ip?d.ip+'/'+d.bits:'адрес не задан')+'   '+(sim.domain(d)?'UP':'DOWN')+'\nGateway   '+(d.gw||'—')+'    DNS   '+(d.dns||'—')+'    DHCP   '+(d.auto?'ON':'OFF');
+  return fail
  }
  function change(fn){remember();fn();return ''}
  if(c&&q.match(/^en(able)?$/)&&m==='user'){s.mode='exec';return ''}
@@ -390,7 +833,7 @@ function command(d,s,raw){
 }
 const validName=(name,d)=>/^[\p{L}\d._-]{1,32}$/u.test(name)&&!lab.nodes.some(t=>t!==d&&t.name.toLowerCase()===name.toLowerCase());
 function openTerm(id){
- const d=device(id)||lab.nodes.find(sw)||lab.nodes[0];if(!d)return notify('Сначала добавьте устройство.');
+ const d=device(id)||lab.nodes.find(router)||lab.nodes.find(sw)||lab.nodes[0];if(!d)return notify('Сначала добавьте устройство.');
  termId=d.id;sel=d.id;tool='select';pending=null;closeModal();closeSide();render();$('#cmd')?.focus()
 }
 let largeTerm=false;
@@ -398,7 +841,7 @@ function drawTerm(){
  const t=$('#term'),d=device(termId);t.hidden=!d;if(!d){t.innerHTML='';return}
  const s=session(d);
  t.classList.toggle('big',largeTerm);
- t.innerHTML=`<div class="termhead">${I('SquareTerminal',20)}<b>Консоль</b><select id="termSelect" aria-label="Устройство">${lab.nodes.map(n=>`<option value="${n.id}" ${n===d?'selected':''}>${esc(n.name)}</option>`).join('')}</select><span class="termtype">${sw(d)?vendor==='c'?'Cisco IOS':'Huawei VRP':'Терминал ПК'} · учебный режим</span><div class="spacer"></div>${btn('termhelp','CircleHelp','Справка')+btn('termexpand',largeTerm?'Shrink':'Expand','Изменить высоту')+btn('termclose','X','Закрыть')}</div>
+ t.innerHTML=`<div class="termhead">${I('SquareTerminal',20)}<b>Консоль</b><select id="termSelect" aria-label="Устройство">${lab.nodes.map(n=>`<option value="${n.id}" ${n===d?'selected':''}>${esc(n.name)}</option>`).join('')}</select><span class="termtype">${managed(d)?vendor==='c'?'Cisco IOS':'Huawei VRP':'Терминал ПК'} · учебный режим</span><div class="spacer"></div>${btn('termhelp','CircleHelp','Справка')+btn('termexpand',largeTerm?'Shrink':'Expand','Изменить высоту')+btn('termclose','X','Закрыть')}</div>
  <div id="screen"><div class="welcome">${esc(d.name)}   •   ${esc(model(d))}   ·   ? для списка команд</div>${s.lines.map(line=>`<div class="${line.echo?'echo':'response'}">${esc(line.msg)}</div>`).join('')}<div class="cmdline"><span>${esc(promptFor(d,s))}</span><input spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="500" id="cmd" aria-label="Команда"></div></div>`;
  const field=$('#cmd');$('#screen').scrollTop=$('#screen').scrollHeight;
  $('#termSelect').onchange=e=>openTerm(+e.target.value);
@@ -436,14 +879,14 @@ function closeSide(){side='';document.body.dataset.side=side}
 function drawHeader(){
  $('#header').innerHTML=`<div class="headleft"><div class="logo">${logo}<span>NSCP</span></div><i class="sep"></i><button class="project" data-act="project" title="Проекты, импорт и экспорт">${I('FolderClosed',19)}<span>${esc(lab.title)}</span>${I('ChevronDown',16)}</button></div>
  <nav>${btn('map','Network','Топология','Топология',mode==='map'?'on':'')+btn('physical','Server','Физический вид','Физический вид',mode==='physical'?'on':'')}</nav>
- <div class="headright">${btn('help','CircleHelp','Как работать')+btn('terminal','SquareTerminal','Консоль','<span>Консоль</span>','border')+btn('save','Save','Сохранить проект на компьютер','<span>Сохранить</span>','primary')}</div>`
+ <div class="headright">${btn('labs','GraduationCap','Лабораторные','<span>Лабораторные</span>','on labbtn')+btn('help','CircleHelp','Как работать')+btn('terminal','SquareTerminal','Консоль','<span>Консоль</span>','border')+btn('save','Save','Сохранить проект на компьютер','<span>Сохранить</span>','primary')}</div>`
 }
 function drawPalette(){
  const card=(kind,n,title,sub)=>`<button draggable="true" data-add="${kind},${n}" class="card" title="Добавить на схему">${art({kind,n})}<span><b>${title}</b><small>${sub}</small></span>${I('GripVertical',16)}</button>`;
  $('#palette').innerHTML=`<div class="sectionhead"><h2>Оборудование</h2>${btn('left','PanelLeft','Скрыть панель')}</div>
  <div class="paletteScroll"><div class="vendors">${['c','h'].map(v=>`<button data-vendor="${v}" class="${v===vendor?'active':''}">${brand(v)} ${vendors[v]}</button>`).join('')}</div>
  <h3>Коммутаторы</h3>${[24,48].map(n=>card('sw',n,vendor==='c'?'2960X-'+n+'TS-L':'S5735-L'+n+'T4S-A1',n+' × GE  ·  4 × SFP')).join('')}
- <h3>Конечные устройства</h3>${card('pc',0,'Компьютер','PC')+card('book',0,'Ноутбук','Laptop')+card('srv',0,'Сервер','Server')}
+ ${catalogCards(card)}<h3>Конечные устройства</h3>${card('pc',0,'Компьютер','PC')+card('book',0,'Ноутбук','Laptop')+card('srv',0,'Сервер','Server')}
  <h3>Кабели</h3>${Object.keys(cables).map(k=>`<button class="wire ${tool===k?'on':''}" data-act="${k}">${plug(k)}${cables[k]}<span>${{cu:'RJ-45',fo:'SFP',co:'COM'}[k]}</span></button>`).join('')}</div>
  <div class="footbtn">${btn('import','Upload','Импорт топологии','Импорт топологии','border wide')}</div>`;
 }
@@ -463,17 +906,17 @@ function drawExercise(){
 }
 function wireMap(e,index){
  const a=device(e.a),b=device(e.b),x=a.x,y=a.y,u=b.x,v=b.y,dx=u-x,dy=v-y,up=enabled(e),col=up?colors[e.k]:'#939eb1';
- const sameRow=Math.abs(dy)<45,both=sw(a)&&sw(b),aligned=sw(a)!==sw(b)&&Math.abs(dx)<65&&Math.abs(dy)>125;
- const x1=aligned&&sw(a)?u:x,x2=aligned&&sw(b)?x:u;
+ const sameRow=Math.abs(dy)<45,both=chassis(a)&&chassis(b),aligned=chassis(a)!==chassis(b)&&Math.abs(dx)<65&&Math.abs(dy)>125;
+ const x1=aligned&&chassis(a)?u:x,x2=aligned&&chassis(b)?x:u;
  const mid=(y+v)/2,mx=(x1+x2)/2;
  const path=sameRow||aligned?`M${x1} ${y} L${x2} ${v}`:`M${x} ${y} C${x} ${mid} ${u} ${mid} ${u} ${v}`;
  const span=Math.hypot(dx,dy),trunk=both&&pcfg(a,e.p).mode==='trunk'&&pcfg(b,e.q).mode==='trunk';
  let badges='';
  const label=(x,y,t,cls='')=>`<button data-edge="${index}" class="linklabel ${cls}" style="${at(x,y)}">${esc(t)}</button>`;
  if(sameRow&&both&&span>=310){
-  badges=label(x+Math.sign(dx)*115,mid-20,port(a,e.p))+label(u-Math.sign(dx)*115,mid-20,port(b,e.q))+label(mx,mid+17,up?trunk?'Trunk':e.k==='fo'?'SFP':'RJ-45':'Down','trunk')
+  badges=label(x+Math.sign(dx)*115,mid-20,port(a,e.p))+label(u-Math.sign(dx)*115,mid-20,port(b,e.q))+label(mx,mid+17,up?trunk?'Trunk':router(a)&&router(b)&&sim.adj(a).some(n=>n.peer.d===b)?'OSPF · FULL':e.k==='fo'?'SFP':'RJ-45':'Down','trunk')
  }else if(span>130){
-  const d=sw(a)?a:b,p=sw(a)?e.p:e.q;
+  const d=chassis(a)?a:b,p=chassis(a)?e.p:e.q;
   badges=label(mx+(aligned?43:0),mid,up?port(d,p):'Down')
  }
  let leds='';
@@ -490,9 +933,9 @@ function topology(){
   if(h>285||w>1260)return '';
   return `<div class="zone z${i%2}" style="${at(x,y)}width:${w}px;height:${h}px"><span><b>${esc(z.label)}</b>${esc(z.sub)}</span></div>`
  }).join('');
- return zones+(showWires?lab.edges.map(wireMap).join(''):'')+lab.nodes.map(d=>{
-  const note=sw(d)?(vendor==='c'?'Catalyst 2960X':model(d).replace('-A1','')):(d.ip||model(d));
-  return `<button data-node="${d.id}" class="node ${sw(d)?'switch':'hostnode'} ${sel===d.id?'sel':''}" style="${at(d.x,d.y)}" title="${esc(d.name+' · '+model(d))}">${art(d)}<span><b>${esc(d.name)}</b><small>${esc(note)}</small></span></button>`
+ return zones+(showWires?lab.edges.map(wireMap).join('')+antennaWires():'')+lab.nodes.map(d=>{
+  const note=router(d)||ctrl(d)?model(d):ap(d)?sim.air.get(d.id).config.ssid:sw(d)?(vendor==='c'?'Catalyst 2960X':model(d).replace('-A1','')):(d.ip||model(d));
+  return `<button data-node="${d.id}" class="node gear-${d.kind} ${chassis(d)?'switch':ap(d)||d.wifi?'miniNode':'hostnode'} ${sel===d.id?'sel':''}" style="${at(d.x,d.y)}" title="${esc(d.name+' · '+model(d))}">${art(d)}<span><b>${esc(d.name)}</b><small>${esc(note)}</small></span></button>`
  }).join('')
 }
 function drawWorld(){
@@ -518,7 +961,7 @@ function transform(){
 function fit(){
  zoom=1;pan={x:0,y:0};focusX=focusY=0;transform();
  if(mode==='map'&&lab.nodes.length){
-  const l=lab.nodes,loX=Math.min(...l.map(d=>d.x-100)),hiX=Math.max(...l.map(d=>d.x+(sw(d)?104:210))),loY=Math.min(...l.map(d=>d.y-88)),hiY=Math.max(...l.map(d=>d.y+88));
+  const l=lab.nodes,loX=Math.min(...l.map(d=>d.x-100)),hiX=Math.max(...l.map(d=>d.x+(chassis(d)||ap(d)||d.wifi?104:210))),loY=Math.min(...l.map(d=>d.y-88)),hiY=Math.max(...l.map(d=>d.y+88));
   if(loX < -365||hiX>365||loY< -300||hiY>300){
    focusX=(loX+hiX)/2;focusY=(loY+hiY)/2;
    zoom=clamp(Math.min(1,($('#canvas').clientWidth-30)/(hiX-loX)/scale,($('#canvas').clientHeight-134)/(hiY-loY)/scale),.04,1)
@@ -531,7 +974,7 @@ function drawTools(){
  $('#tools').innerHTML=`<div class="float tools">${btn('select','MousePointer2','Выбор и перемещение','',tool==='select'?'on':'')+btn('pan','Hand','Двигать поле','',tool==='pan'?'on':'')+btn('cu','Cable','Подключить кабель','',cables[tool]?'on':'')+div+btn('undo','Undo2','Отменить (Ctrl+Z)','','',past.length?'':'disabled')+btn('redo','Redo2','Повторить (Ctrl+Y)','','',future.length?'':'disabled')+div+btn('delete','Trash2','Удалить выбранное устройство','','',device(sel)?'':'disabled')}</div>
  ${btn('left','PanelLeft','Оборудование','<span>Оборудование</span>','float sideleft')+btn('right','PanelRight','Задание','<span>Задание · '+score().percent+'%</span>','float sideright')}`;
  $('#viewbar').innerHTML=`<div class="float zoom">${btn('minus','Minus','Уменьшить')}<button id="zoom" data-act="fit" title="Вписать схему">${Math.round(zoom*100)}%</button>${btn('plus','Plus','Увеличить')+div+btn('fit','Scan','Вписать в экран')}</div>
- <div class="float visibility">${btn('wires',showWires?'Eye':'EyeOff','Показать или скрыть кабели',showWires?'Кабели':'Скрыты')}</div>`;
+ <div class="float visibility">${btn('ping','Activity','Проверить путь','Ping')+btn('wires',showWires?'Eye':'EyeOff','Показать или скрыть кабели',showWires?'Кабели':'Скрыты')}</div>`;
  const pick=pending?device(pending.id):null;
  $('#tip').innerHTML=cables[tool]?`<div class="float tip">${plug(tool)}<span>${pick?esc(pick.name)+' · '+port(pick,pending.p)+' — выберите второй порт':cables[tool]+' · выберите первый порт'}</span>${btn('select','X','Отмена')}</div>`:''
 }
@@ -542,7 +985,7 @@ function drawFooter(){
  <button data-act="reset">${I('RotateCcw',15)} Начать заново</button>`
 }
 function render(){
- persist();
+ sim=simulate();persist();
  const scroll=[$('.paletteScroll')?.scrollTop||0,$('.taskScroll')?.scrollTop||0];
  drawHeader();drawPalette();drawExercise();drawWorld();drawTools();drawFooter();drawTerm();
  $('.paletteScroll').scrollTop=scroll[0];$('.taskScroll').scrollTop=scroll[1]
@@ -591,25 +1034,30 @@ function drawTests(){
  $('#testlist').innerHTML=tempRule.tests.map((t,i)=>`<div class="testrow">${I('CircleCheck',16)}<span>${esc(condition(t))}</span><button data-remtest="${i}">${I('X',17)}</button></div>`).join('')
 }
 function drawTestFields(reset=false){
- const k=val('kind'),list=lab.nodes.filter(d=>['link','name'].includes(k)||(['ip','ping'].includes(k)?!sw(d):sw(d)));
+ const k=val('kind'),list=lab.nodes.filter(d=>candidate(k,d));
  const opts=ds=>ds.map(d=>[d.id,d.name]);
- const first=list.find(d=>d.id===+val('a'))||list[0],others=list.filter(d=>d!==first),second=others.find(d=>d.id===+val('b'))||others[0];
+ const first=list.find(d=>d.id===+val('a'))||list[0],others=k==='wifi'?lab.nodes.filter(ap):list.filter(d=>d!==first),second=others.find(d=>d.id===+val('b'))||others[0];
  const portList=d=>ports(d).filter(p=>p!==-1||k==='link').map(p=>[p,port(d,p)]);
- const hasB=k==='link'||k==='ping',hasPort=['link','access','trunk','up'].includes(k);
+ const hasB=['link','ping','ospf','wifi'].includes(k),hasPort=['link','access','trunk','up','ifip'].includes(k);
  if(!first||hasB&&!second){$('#testfields').innerHTML='<p class="full">Для этого условия недостаточно подходящих устройств.</p>';return}
  const fld=(key,label,arr,current)=>field(label,select(key,arr,current));
- $('#testfields').innerHTML=fld('a','Устройство',opts(list),first.id)+(hasPort?fld('p','Интерфейс',portList(first),reset?undefined:val('p')||portList(first).find(([p])=>p>=0)?.[0]):'')+(hasB?fld('b','Второе устройство',opts(others),second.id):'')+(k==='link'?fld('q','Второй интерфейс',portList(second),reset?undefined:val('q')||portList(second).find(([p])=>p>=0)?.[0]):'')+(['access','trunk','vlan'].includes(k)?field('VLAN ID',input('target',reset?10:val('target')||10,4)):'')+(['ip','name'].includes(k)?field(k==='ip'?'IPv4 / префикс':'Ожидаемое имя',input('target',k==='ip'?(first.ip||'192.168.1.10')+'/'+first.bits:first.name)):'')+(k==='up'?fld('target','Состояние',[['up','Включён'],['down','Выключен']],'up'):'');
+ $('#testfields').innerHTML=fld('a','Устройство',opts(list),first.id)+(hasPort?fld('p','Интерфейс',portList(first),reset?undefined:val('p')||portList(first).find(([p])=>p>=0)?.[0]):'')+(hasB?fld('b','Второе устройство',opts(others),second.id):'')+(k==='link'?fld('q','Второй интерфейс',portList(second),reset?undefined:val('q')||portList(second).find(([p])=>p>=0)?.[0]):'')+(['access','trunk','vlan'].includes(k)?field('VLAN ID',input('target',reset?10:val('target')||10,4)):'')+(['ip','name'].includes(k)?field(k==='ip'?'IPv4 / префикс':'Ожидаемое имя',input('target',k==='ip'?(first.ip||'192.168.1.10')+'/'+first.bits:first.name)):'')+(k==='up'?fld('target','Состояние',[['up','Включён'],['down','Выключен']],'up'):'')+extraFields(k);
  if(reset)for(const id of ['p','q'])if(val(id)==='-1')$('#'+id).selectedIndex=1
 }
 function addTest(){
  const k=val('kind'),a=device(+val('a')),b=device(+val('b')),p=+val('p'),q=+val('q'),target=val('target');
  if(!a)return error('Выберите другое условие.');
  const t={kind:k,a:a.id};if(b)t.b=b.id;if($('#p'))t.p=p;if($('#q'))t.q=q;
- if(k==='link'&&(ptype(a,p)!==ptype(b,q)||p===-1&&sw(a)===sw(b)))return error('Нужны совместимые порты.');
+ if(k==='link'&&(ptype(a,p)!==ptype(b,q)||p===-1&&managed(a)===managed(b)))return error('Нужны совместимые порты.');
  if(['vlan','access','trunk'].includes(k)){if(!vlanOk(+target))return error('Укажите VLAN от 1 до 4094.');t.v=+target}
  if(['name','ip','up'].includes(k)){
   if(k==='ip'){const [ip,bits,...rest]=target.split('/');if(rest.length||!validIP(ip,+bits))return error('Укажите IPv4 и префикс, например 192.168.1.10/24.');t.value=ip+'/'+Number(bits)}
   else{if(k==='name'&&!/^[\p{L}\d._-]{1,32}$/u.test(target))return error('Проверьте имя без пробелов.');t.value=target}
+ }
+ if(['static','learned','ifip'].includes(k)){
+  const prefix=parsePrefix(val('prefix'),k==='ifip');if(!prefix)return error('Проверьте IPv4 и длину префикса.');
+  t.value=prefix.ip+'/'+prefix.bits;
+  if(k==='static'){t.via=val('nexthop');if(!isUnicast(t.via))return error('Неверный адрес следующего узла.')}
  }
  if(tempRule.tests.length>=100)return error('Лимит условий в этапе достигнут.');
  if(tempRule.tests.some(x=>condition(x)===condition(t)))return error('Условие уже добавлено.');
@@ -624,6 +1072,7 @@ function saveRule(){
 function hint(){
  const r=lab.task.rules.find(r=>!success(r));if(!r)return;
  const t=r.tests.find(t=>!passesTest(t)),d=device(t.a);if(!d)return notify('Восстановите удалённое устройство.');
+ if(Object.hasOwn(moreTypes,t.kind))return extraHint(t,d);
  const c=vendor==='c',p=port(d,t.p),k=t.kind;
  let code='',msg='Разверните этап в панели задания и проверьте каждое условие.';
  if(['trunk','vlan','access','up'].includes(k)){
@@ -636,6 +1085,236 @@ function hint(){
  else if(k==='ping'){msg='Проверьте порты доступа, VLAN на обоих концах транка, IP-адреса и префиксы. Связь проверяется автоматически.';code='ping '+(device(t.b)?.ip||'адрес_назначения')}
  else msg='Нажмите устройство на схеме, затем измените его параметры.';
  modal('Подсказка',`<h2>${esc(r.label)}</h2><p>${esc(condition(t))}</p><p>${esc(msg)}</p>${code?`<pre>${esc(code)}</pre>`:''}`,secondary+(code?`<button class="btn primary" data-cli="${d.id}">${I('SquareTerminal')} Консоль ${esc(d.name)}</button>`:primary('physical','К портам','Server')))
+}
+
+const checked=id=>!!$('#'+id)?.checked;
+const checkBox=(id,label,value)=>`<label class="toggle"><input type="checkbox" id="${id}" ${value?'checked':''}>${esc(label)}</label>`;
+const addressField=(id,v,hint='')=>input(id,v||'',18,`spellcheck="false" placeholder="${esc(hint)}"`);
+const inlineError=msg=>{error(msg);return false};
+function radioInfo(d){
+ if(ap(d)){
+  const a=sim.air.get(d.id);
+  return [a.reason||'В эфире · '+a.config.ssid,'Канал '+d.air.channel, d.air.ctrl?'Контроллер · '+(device(d.air.ctrl)?.name||'отключён'):'Автономный режим','Клиентов · '+sim.sessions.filter(s=>s.a===d&&!s.reason).length].join('\n')
+ }
+ return ['SSID · '+d.air.ssid,...lab.nodes.filter(a=>ap(a)&&a.air.ctrl===d.id).map(a=>a.name+'   '+(sim.air.get(a.id).reason||'UP'))].join('\n')
+}
+function deviceSettings(d){
+ let body=field('Имя устройства',input('devname',d.name),sw(d));
+ if(sw(d))return body;
+ const link=sim.sessions.find(s=>s.h===d);
+ body+=field('Получение адреса',select('auto',[['manual','Вручную'],['dhcp','DHCP']],d.auto?'dhcp':'manual'));
+ body+=field('IPv4 / префикс',addressField('address',d.ip?d.ip+'/'+d.bits:'','192.168.1.10/24'))+field('Шлюз',addressField('gateway',d.gw,'192.168.1.1'));
+ if(client(d)){
+  const opts=[['0','Ethernet · кабель'],...lab.nodes.filter(ap).map(a=>[a.id,a.name+' · '+sim.air.get(a.id).config.ssid])];
+  if(d.wifi&&!device(d.wifi.ap))opts.push([d.wifi.ap,'Точка доступа удалена']);
+  body+=field('Подключение',select('joinap',opts,d.wifi?.ap||0))+field('DNS',addressField('dns',d.dns));
+  body+=`<div id="wificlient" class="fields full">${field('Имя сети (SSID)',input('joinssid',d.wifi?.ssid||''))+field('Учебный ключ Wi-Fi',input('joinkey',d.wifi?.key||'',63,'autocomplete="off" placeholder="Для открытой сети пусто"'))}</div>`
+ }
+ if(d.auto||link)body+=`<div class="full device-status">${esc(link?.reason||(link?'Wi-Fi подключён · ':'')+(d.auto?(d.ip?'DHCP · '+d.ip:'Нет аренды DHCP'):'Статический адрес'))}</div>`;
+ if(ctrl(d)||ap(d)){
+  const a=d.air;
+  if(ap(d)){
+   let list=[[0,'Автономная точка'],...lab.nodes.filter(ctrl).map(x=>[x.id,x.name+' · '+x.air.ssid])];if(a.ctrl&&!device(a.ctrl))list.push([a.ctrl,'Контроллер удалён']);
+   body+=field('Управление',select('controller',list,a.ctrl))+field('Канал 2,4 ГГц',select('channel',range(13).map(n=>[n,'Канал '+n]),a.channel))
+  }
+  body+=`<div class="fields full" id="radioconfig">${field('Имя сети (SSID)',input('ssid',a.ssid))+field('Учебный ключ Wi-Fi',input('airkey',a.key,63,'autocomplete="off" placeholder="Пусто = открытая сеть"'))}</div>${checkBox('radioon',ctrl(d)?'Включить WLAN':'Радиомодуль включён',a.on)}
+  <small class="full">Используйте вымышленный ключ. Учебные параметры сохраняются в файле проекта. Для работы под управлением AC точка и контроллер должны быть в одном сегменте L2.</small><div class="device-status full">${esc(radioInfo(d))}</div>`
+ }
+ return body
+}
+function syncSettings(){
+ const auto=val('auto')==='dhcp';
+ for(const id of ['address','gateway','dns'])if($('#'+id))$('#'+id).disabled=auto;
+ if($('#wificlient'))$('#wificlient').hidden=!+val('joinap');
+ if($('#radioconfig'))$('#radioconfig').hidden=!!+val('controller')
+}
+function updateHost(d,name){
+ const auto=val('auto')==='dhcp',addr=val('address'),addrnorm=addr.includes('/')?addr:addr+'/24',ip=parsePrefix(addrnorm,true);
+ if(!validName(name,d))return inlineError('Введите уникальное имя без пробелов.');
+ if(!auto&&addr&&!ip)return inlineError('Пример IPv4 с префиксом 192.168.1.10/24.');
+ if(!auto&&[val('gateway'),val('dns')].some(x=>x&&!isUnicast(x)))return inlineError('Проверьте адрес шлюза и DNS.');
+ if((ctrl(d)||ap(d))&&!+val('controller')&&!val('ssid'))return inlineError('Укажите SSID.');
+ if(+val('joinap')&&!val('joinssid'))return inlineError('Укажите имя сети.');
+ remember();d.name=name;d.auto=auto;d.released=false;
+ if(!auto){d.ip=ip?.ip||'';d.bits=ip?.bits||24;d.gw=val('gateway');d.dns=val('dns')}
+ if(client(d))d.wifi=+val('joinap')?{ap:+val('joinap'),ssid:val('joinssid'),key:val('joinkey')}:null;
+ if(ap(d)||ctrl(d))d.air={ssid:val('ssid')||d.air.ssid,key:val('airkey'),ctrl:+val('controller'),channel:+val('channel')||6,on:checked('radioon')};
+ closeModal();render();
+ const status=sim.sessions.find(s=>s.h===d)?.reason;
+ if(status)notify(status);else if(auto)notify(d.ip?'DHCP · '+d.ip:'Нет аренды DHCP. Проверьте сервер и подключение.')
+}
+let serial=0;
+function staticRow(route={}){
+ const i=++serial;
+ return `<div class="rstatic" data-idx="${i}">${addressField('dst'+i,route.ip?subnetStr(route):'','0.0.0.0/0')}${addressField('via'+i,route.via,'10.0.0.2')}${btn('rmrow','Trash2','Удалить маршрут','','danger')}</div>`
+}
+function poolRow(pool=newPool('')){
+ const i=++serial;
+ return `<div class="rpool fields" data-idx="${i}">${field('Имя пула',input('poolname'+i,pool.name,30,'placeholder="LAN"'))+field('Сеть / префикс',addressField('poolnet'+i,pool.ip?subnetStr(pool):'','192.168.1.0/24'))+field('Первый адрес',addressField('start'+i,pool.from,'Автоматически'))+field('Последний адрес',addressField('stop'+i,pool.to,'Автоматически'))+field('Шлюз',addressField('gw'+i,pool.gw,'Адрес порта'))+field('DNS',addressField('ns'+i,pool.dns))}${field('Исключения через запятую',input('exc'+i,pool.except.map(([a,b])=>a===b?a:a+'-'+b).join(', '),3400,'placeholder="192.168.1.2-192.168.1.9"'))}${btn('rmrow','Trash2','Удалить пул','Удалить пул','danger')}</div>`
+}
+function routeTabs(index){
+ $$('[data-sub]').forEach(b=>b.classList.toggle('on',+b.dataset.sub===index));
+ $$('.pane').forEach((p,i)=>p.hidden=index!==i);$('.dlgbody').scrollTop=0
+}
+function routerWindow(d,index=0){
+ configuring=sel=d.id;
+ const r=d.l3,ps=rports(d),code=t=>`<pre>${esc(t)}</pre>`;
+ const viewPort=i=>{const f=r.ifs[i],link=edgeAt(d.id,i);
+ return `<div class="rface"><button class="portid" data-jack="${d.id},${i}" title="Подключить или осмотреть порт"><i class="status ${!link?'off':!f.up?'bad':''}"></i>${port(d,i)}<small>${esc(link?other(link,d.id)[0].name:ptype(d,i)==='fo'?'SFP':'RJ-45')}</small></button>${addressField('ip'+i,f.ip?f.ip+'/'+f.bits:'','IPv4 / префикс')+addressField('relay'+i,f.relay,'Без relay')+checkBox('active'+i,'Вкл.',f.up)}</div>`};
+ const tabs=['Порты','Маршруты','OSPF','DHCP'];
+ modal(d.name+' · '+model(d),`<div class="nethead">${art(d)}${field('Имя устройства',input('devname',d.name))}${btn('terminal','SquareTerminal','Консоль','CLI','border')+btn('delete','Trash2','Удалить','','danger')}</div>
+ <div class="rnav">${tabs.map((t,i)=>`<button class="btn" data-sub="${i}">${t}</button>`).join('')}</div>
+ <div class="pane"><div class="rface rowhead"><b>Интерфейс</b><b>Адрес и префикс</b><b>Сервер DHCP relay</b><b>Порт</b></div>${ps.map(viewPort).join('')}<small class="note">Нажмите на имя порта, чтобы подключить кабель. Адрес вводится с префиксом, например 10.0.0.1/30. После изменений нажмите «Применить».</small></div>
+ <div class="pane"><h3>Статическая маршрутизация</h3><div class="rstatic rowhead"><b>Сеть / префикс</b><b>Следующий узел</b></div><div id="staticlist">${r.routes.map(staticRow).join('')}</div>${btn('addr','Plus','Новый маршрут','Добавить маршрут','wide dashed')}<h3>Текущая таблица маршрутизации</h3>${code(routeListing(d))}</div>
+ <div class="pane"><div class="fields">${field('Router ID',addressField('rid',r.rid,'Авто'))+field('Процесс OSPFv2',input('pid',r.pid,5))}</div>
+ <div class="rface rowhead"><b>Интерфейс</b><b>Область</b><b>Стоимость</b><b>Режим</b></div>
+ ${ps.map(i=>{const f=r.ifs[i];return `<div class="rface"><b>${port(d,i)}</b>${input('area'+i,f.area??'',15,'placeholder="Выкл."')+input('cost'+i,f.cost,5)+checkBox('passive'+i,'Passive',f.passive)}</div>`}).join('')}
+ <small class="note">Укажите 0 для области 0. Пустое поле отключает OSPF на порту. Passive объявляет сеть без поиска соседей.</small>${code(neighborList(d))}</div>
+ <div class="pane">${checkBox('dhcpserver','Служба DHCP',r.dhcp)}<div id="poollist">${r.pools.map(poolRow).join('')}</div>${btn('addpool','Plus','Новый пул','Добавить пул','wide dashed')}<h3>Текущие аренды</h3>${code([...sim.leases.values()].filter(l=>l.server===d).map(l=>l.h.name+'    '+l.h.ip+'    '+l.pool.name).join('\n')||'Аренд пока нет')}</div><div id="error"></div>`,secondary+primary('applyrouter','Применить','Check'),'routerdlg');
+ routeTabs(index)
+}
+function applyRouter(){
+ const d=device(configuring),r=cp(d.l3),name=val('devname');
+ const fail=(i,msg)=>{routeTabs(i);error(msg)};
+ if(!validName(name,d))return fail(0,'Проверьте имя устройства.');
+ const assigned=new Set();
+ for(const i of rports(d)){
+  const f=r.ifs[i],txt=val('ip'+i),ip=parsePrefix(txt,true);f.up=checked('active'+i);f.relay=val('relay'+i);
+  if(txt&&(!ip||assigned.has(ip.ip))||f.relay&&!isUnicast(f.relay))return fail(0,'Проверьте адрес, префикс, повторяющиеся IP и relay на '+port(d,i));
+  if(ip){Object.assign(f,ip);assigned.add(ip.ip)}else f.ip='';
+  f.cost=+val('cost'+i);f.area=parseArea(val('area'+i));f.passive=checked('passive'+i);
+  if(Number.isNaN(f.area)||!Number.isInteger(f.cost)||f.cost<1||f.cost>65535)return fail(2,'Нужна корректная область и стоимость от 1 до 65535.')
+ }
+ r.rid=val('rid');r.pid=+val('pid');r.dhcp=checked('dhcpserver');
+ if(r.rid&&!isUnicast(r.rid)||!Number.isInteger(r.pid)||r.pid<1||r.pid>65535)return fail(2,'Проверьте Router ID и номер процесса.');
+ r.routes=[];r.pools=[];
+ for(const el of $$('#staticlist .rstatic')){
+  const i=el.dataset.idx,dst=val('dst'+i),via=val('via'+i);if(!dst&&!via)continue;
+  const t={...parsePrefix(dst),via};
+  if(!routeSpecOK(t)||r.routes.length>=128)return fail(1,'Укажите сеть, например 0.0.0.0/0, и адрес следующего узла.');
+  r.routes.push(t)
+ }
+ for(const el of $$('#poollist .rpool')){
+  const i=el.dataset.idx,prefix=parsePrefix(val('poolnet'+i)),pool={...newPool(val('poolname'+i)),...prefix,from:val('start'+i),to:val('stop'+i),gw:val('gw'+i),dns:val('ns'+i),except:val('exc'+i).split(',').map(s=>s.trim()).filter(Boolean).map(s=>s.includes('-')?s.split('-').map(x=>x.trim()):[s,s])};
+  if(!prefix||!poolOK(pool)||r.pools.some(p=>p.name===pool.name)||r.pools.length>=32)return fail(3,'Проверьте уникальное имя, адрес сети, диапазон, исключения и шлюз пула DHCP.');
+  r.pools.push(pool)
+ }
+ remember();d.name=name;d.l3=r;closeModal();render();notify('Настройки '+d.name+' применены')
+}
+function testConnection(){
+ const options=lab.nodes.filter(d=>!sw(d)).sort((a,b)=>Number(managed(a))-Number(managed(b))).map(d=>[d.id,d.name+(d.ip?' · '+d.ip:'')]);
+ if(options.length<2)return notify('Добавьте два узла с IP-адресами.');
+ modal('Проверка связи',`<div class="fields">${field('Откуда',select('srcHost',options,options.some(o=>o[0]===sel)?sel:options[0][0]))+field('Куда',select('dstHost',options,options.find(o=>o[0]!==sel&&device(o[0]).kind==='srv')?.[0]||options[1][0]))}</div><div id="trace"></div>`,secondary+primary('runping','Проверить путь','Activity'),'broad');runPing()
+}
+function runPing(){
+ const a=device(+val('srcHost')),b=device(+val('dstHost')),r=sim.trace(a,b);
+ $('#trace').innerHTML=`<div class="notebox ${r.ok?'online':'failed'}">${I(r.ok?'CircleCheck':'CircleAlert')} ${r.ok?'Доступен · '+esc(r.ip):esc(r.reason)}</div><div class="hops">${r.hops.map((x,i)=>`<div><span class="num">${i+1}</span>${esc(x)}</div>`).join('')}</div><small>Показаны узлы IP-маршрута. Проверяется также обратный путь.</small>`
+}
+document.addEventListener('change',e=>{
+ if(['auto','controller','joinap'].includes(e.target.id)){
+  if(e.target.id==='joinap'&&+val('joinap'))$('#joinssid').value=sim.air.get(+val('joinap'))?.config.ssid||'';
+  syncSettings()
+ }
+ if(['srcHost','dstHost'].includes(e.target.id))runPing()
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-sub]');if(b)routeTabs(+b.dataset.sub)
+});
+
+function labMenu(){
+ const card=(key,icon,title,hint)=>`<button data-act="${key}" class="lesson"><span>${I(icon,24)}</span><div><b>${title}</b><small>${hint}</small></div></button>`;
+ modal('Лабораторные · '+vendors[vendor],`<p>Откройте готовую схему, разверните условия этапов и исправьте настройки сети.</p><div class="lessons">
+ ${card('demo','Network','Офисная сеть','VLAN 10 и 20 · порты доступа · транк')}
+ ${card('branch','Move','Два филиала','Маршрутизаторы · OSPF · DHCP · проверка пути')}
+ ${card('wifi','Wifi','Беспроводной офис','Контроллер · точка доступа · провайдер · статический маршрут')}
+ ${card('new','Plus','Пустая топология','Создайте свою сеть и задание')}</div>`)
+}
+function openLesson(id){
+ ask('Открыть лабораторную?','Текущая схема '+vendors[vendor]+' будет заменена. Вы можете скачать её перед переходом.',()=>switchProject(vendor,lesson(id)),'Открыть',true)
+}
+function lesson(id,v=vendor,solved=false){
+ const wifi=id==='wifi',l=blank(wifi?'Беспроводной офис':'Два филиала');
+ function add(kind,name,x,y,n=0,ip=''){
+  const d=node(l.seq++,kind,name,x,y,n,ip,v);l.nodes.push(d);return d
+ }
+ const link=(a,p,b,q)=>l.edges.push({a:a.id,p,b:b.id,q,k:'cu'});
+ const face=(d,p,ip,bits=24,area=null,passive=false)=>Object.assign(d.l3.ifs[p],{ip,bits,area,passive});
+ const pool=(d,n)=>d.l3.pools.push({...newPool('LAN'),ip:n+'.0',gw:n+'.1',from:n+'.100',to:n+'.199',dns:n+'.1'});
+ const rule=(label,w,...tests)=>({label,w,tests});
+ if(!wifi){
+  const a=add('rt','R1',-186,-116,2),b=add('rt','R2',186,-116,3),pc=add('pc','PC1',-237,144),srv=add('srv','Server1',135,144,0,'192.168.20.10');
+  link(a,2,b,2);link(a,1,pc,0);link(b,1,srv,0);
+  face(a,1,'192.168.10.1',24,0,true);face(a,2,'10.0.0.1',30,0);
+  face(b,1,'192.168.20.1',24,0,true);face(b,2,'10.0.0.2',30,solved?0:null);
+  a.l3.rid='1.1.1.1';b.l3.rid='2.2.2.2';pool(a,'192.168.10');pc.auto=true;srv.gw='192.168.20.1';
+  l.task={title:'OSPF между офисами',description:'На R2 включите OSPF в области 0 на порту '+port(b,2,v)+'. Проверьте путь от PC1 до 192.168.20.10.',rules:[
+   rule('Соедините R1 и R2',15,{kind:'link',a:1,p:2,b:2,q:2}),
+   rule('Получите адрес по DHCP',20,{kind:'dhcp',a:3}),
+   rule('Поднимите соседство OSPF',25,{kind:'ospf',a:1,b:2}),
+   rule('Изучите сеть филиала по OSPF',20,{kind:'learned',a:1,value:'192.168.20.0/24'}),
+   rule('Проверьте связь с сервером',20,{kind:'ping',a:3,b:4})
+  ]}
+ }else{
+  const r=add('rt','R1',-181,-9,3),isp=add('isp','ISP1',-181,-215),srv=add('srv','Web',134,-215,0,'203.0.113.10'),s=add('sw','SW1',182,-9,24),ac=add('ac',v==='c'?'WLC1':'AC1',-223,194,0,'192.168.30.2'),a=add('ap','AP1',74,194,0,'192.168.30.3'),pc=add('book','WiFi1',246,194);
+  link(r,2,isp,1);link(isp,2,srv,0);link(r,1,s,1);link(s,2,ac,0);link(s,3,a,0);
+  face(r,1,'192.168.30.1');face(r,2,'198.51.100.2',30);face(isp,1,'198.51.100.1',30);face(isp,2,'203.0.113.1');
+  isp.l3.routes.push({ip:'192.168.30.0',bits:24,via:'198.51.100.2'});
+  if(solved)r.l3.routes.push({ip:'0.0.0.0',bits:0,via:'198.51.100.1'});
+  pool(r,'192.168.30');ac.air.ssid='Office';a.air.ctrl=ac.id;ac.gw=a.gw='192.168.30.1';srv.gw='203.0.113.1';
+  pc.auto=true;pc.wifi={ap:a.id,ssid:'Office',key:''};
+  l.task={title:'Wi-Fi и провайдер',description:'Подключите офис к сети провайдера. На R1 добавьте маршрут 0.0.0.0/0 через 198.51.100.1. Проверьте путь WiFi1 до Web.',rules:[
+   rule('Подключите контроллер',15,{kind:'link',a:s.id,p:2,b:ac.id,q:0}),
+   rule('Подключите WiFi1 к AP1',20,{kind:'wifi',a:pc.id,b:a.id}),
+   rule('Получите адрес по DHCP',15,{kind:'dhcp',a:pc.id}),
+   rule('Настройте маршрут по умолчанию',25,{kind:'static',a:r.id,value:'0.0.0.0/0',via:'198.51.100.1'}),
+   rule('Достигните узла провайдера',25,{kind:'ping',a:pc.id,b:srv.id})
+  ]}
+ }
+ return l
+}
+const moreTypes={ospf:'Соседство OSPF',learned:'Сеть получена по OSPF',static:'Статический маршрут',ifip:'IPv4 интерфейса роутера',dhcp:'Аренда DHCP',wifi:'Подключение к точке доступа'};
+Object.assign(types,moreTypes);
+function extraCheck(t,a,b){
+ if(!a)return false;
+ switch(t.kind){
+  case 'dhcp':return sim.leases.has(a.id);
+  case 'wifi':return sim.sessions.some(s=>s.h===a&&s.a===b&&!s.reason);
+  case 'ospf':return router(a)&&sim.adj(a).some(n=>n.peer.d===b);
+  case 'learned':return router(a)&&sim.table(a).some(n=>n.type==='O'&&subnetStr(n)===t.value);
+  case 'static':return router(a)&&a.l3.routes.some(n=>subnetStr(n)===t.value&&n.via===t.via);
+  case 'ifip':{const f=a.l3?.ifs[t.p];return router(a)&&f&&f.ip+'/'+f.bits===t.value}
+ }
+ return false
+}
+function extraLabel(t,a,b){
+ return a.name+' · '+({dhcp:'Адрес выдан по DHCP',wifi:'Wi-Fi → '+(b?.name||'AP'),ospf:'OSPF FULL ↔ '+(b?.name||'сосед'),learned:'OSPF '+t.value,static:t.value+' через '+t.via,ifip:port(a,t.p)+' '+t.value}[t.kind])
+}
+function extraHint(t,d){
+ const c=vendor==='c';
+ let text='',code='';
+ if(t.kind==='ospf'||t.kind==='learned'){
+  const otherRouter=device(t.b);
+  if(otherRouter&&router(otherRouter)&&rports(otherRouter).some(i=>otherRouter.l3.ifs[i].area===null))d=otherRouter;
+  const p=rports(d).find(i=>d.l3.ifs[i].area===null&&d.l3.ifs[i].ip);
+  text='В настройках '+d.name+' откройте «OSPF». Укажите область 0 для транзитного интерфейса и локальных сетей. На портах между соседями отключите Passive. Проверьте уникальность Router ID.';
+  if(p)code=(c?'enable\nconfigure terminal\n':'system-view\n')+'interface '+port(d,p)+(c?'\nip ospf 1 area 0':'\nospf enable 1 area 0')
+ }else if(t.kind==='static'){
+  text='Откройте «Маршруты» и добавьте сеть '+t.value+' через '+t.via+'.';
+  const [net,bits]=t.value.split('/');code=(c?'enable\nconfigure terminal\nip route ':'system-view\nip route-static ')+net+' '+(c?maskText(+bits):bits)+' '+t.via
+ }else if(t.kind==='wifi')text='Убедитесь, что у AP есть соединение с сетью и контроллером. На ноутбуке выберите нужную точку и укажите правильные SSID и учебный ключ.';
+ else if(t.kind==='dhcp')text='Выберите DHCP в свойствах клиента. Проверьте, что в этом сегменте есть активный порт маршрутизатора с подходящим пулом или DHCP relay.';
+ else text='Измените адрес в разделе «Порты» и нажмите «Применить».';
+ modal('Подсказка',`<h2>${esc(condition(t))}</h2><p>${esc(text)}</p>${code?`<pre>${esc(code)}</pre>`:''}`,`<button class="btn border" data-cli="${d.id}">${I('SquareTerminal')} CLI</button><button class="btn primary" data-open="${d.id}">Настроить ${esc(d.name)}</button>`)
+}
+function candidate(k,d){
+ if(['link','name'].includes(k))return true;
+ if(['ping','dhcp','ip'].includes(k))return !sw(d)&&(k==='ping'||!router(d));
+ if(k==='wifi')return client(d);
+ if(['learned','static','ifip','ospf'].includes(k))return router(d);
+ return sw(d)||k==='up'&&router(d)
+}
+function extraFields(k){
+ return (['static','learned','ifip'].includes(k)?field(k==='ifip'?'Адрес / префикс':'Сеть / префикс',addressField('prefix',k==='static'?'0.0.0.0/0':k==='ifip'?'192.168.1.1/24':'192.168.1.0/24')):'')+(k==='static'?field('Следующий узел',addressField('nexthop','','10.0.0.1')):'')
 }
 
 let incoming=null;
@@ -659,23 +1338,23 @@ function parseScheme(xml,title){
  const readMask=m=>{if(!/^\d+(\.\d+){3}$/.test(m)||m.split('.').some(b=>+b>255))return 0;const b=m.split('.').map(n=>(+n).toString(2).padStart(8,'0')).join('');return /^1+0+$/.test(b)?b.indexOf('0'):0};
  for(const [i,el] of list.entries()){
   const att=k=>el.getAttribute(k)||'',type=hw?att('model'):get(el,'ENGINE > TYPE')+' '+(el.querySelector('TYPE')?.getAttribute('model')||'');
-  const kind=/switch|^s\d{3}|2960|3560/i.test(type)?'sw':/laptop/i.test(type)?'book':/server/i.test(type)?'srv':/\bpc|^pc/i.test(type)?'pc':'';
+  const kind=/^(AC\d|WLC)|wireless.?controller|9800/i.test(type)?'ac':/^(fit.?ap|ap\d|access.?point)|airengine|9115/i.test(type)?'ap':/router|^ar\d|^isr/i.test(type)?'rt':/switch|^s\d{3}|2960|3560/i.test(type)?'sw':/laptop/i.test(type)?'book':/server/i.test(type)?'srv':/\bpc|^pc/i.test(type)?'pc':'';
   const raw=hw?att('name'):get(el,'ENGINE > NAME')||get(el,'LOGICAL > DEVICENAME');
   if(!kind){warnings.push('Пропущено устройство '+raw+' ('+type+')');continue}
   let name=(raw||kind+i).replace(/[^\p{L}\d._-]/gu,'_').slice(0,26);let suffix=0;while(names.has(name))name=name.slice(0,22)+'_'+l.seq+'_'+(++suffix);
   if(name!==raw)warnings.push('Имя '+raw+' заменено на '+name);
   names.add(name);
   const x=+(hw?att('cx'):get(el,'LOGICAL > X')),y=+(hw?att('cy'):get(el,'LOGICAL > Y'));
-  const d=node(l.seq++,kind,name,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0,/48|52/.test(type)?48:24);
-  if(sw(d))warnings.push(name+' · '+type+' → '+model(d,v));
+  const d=node(l.seq++,kind,name,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0,kind==='rt'?(/4321|6121/.test(type)?2:3):/48|52/.test(type)?48:24,'',v);
+  if(managed(d))warnings.push(name+' · '+type+' → '+model(d,v));
   else{
    const settings=att('settings'),ip=hw?settings.match(/-simpc_ip\s+([\d.]+)/)?.[1]:get(el,'PORT > IP'),mask=hw?settings.match(/-simpc_mask\s+([\d.]+)/)?.[1]:get(el,'PORT > SUBNET');
-   if(ip&&validIP(ip,readMask(mask))){d.ip=ip;d.bits=readMask(mask)}else warnings.push(name+' · адрес или маска пропущены')
+   if(ip&&validIP(ip,readMask(mask))){d.ip=ip;d.bits=readMask(mask);const gw=hw?settings.match(/-simpc_gateway\s+([\d.]+)/)?.[1]:get(el,'GATEWAY');if(isUnicast(gw))d.gw=gw}else warnings.push(name+' · адрес или маска пропущены')
   }
   l.nodes.push(d);
   for(const key of (hw?[att('id')]:[get(el,'SAVE_REF_ID'),get(el,'LOGICAL > MEM_ADDR'),get(el,'LOGICAL > DEV_ADDR'),raw]).filter(Boolean))by.set(key,d)
  }
- if(!l.nodes.length)throw Error('В файле нет поддерживаемых коммутаторов и ПК.');
+ if(!l.nodes.length)throw Error('В файле нет поддерживаемых устройств.');
  const layout=axis=>[...new Set(l.nodes.map(d=>d[axis]))].sort((a,b)=>a-b);
  let xs=layout('x'),ys=layout('y');
  for(const [i,d] of l.nodes.entries()){
@@ -693,16 +1372,17 @@ function parseScheme(xml,title){
    const text=hw?pair?.getAttribute(j?'tarIndex':'srcIndex'):pp[j];
    if(!text)return NaN;
    if(/console|rs.?232/i.test(kind+text))return -1;
+   if(router(d))return hw?Number(text)+1:Number(text.match(/(\d+)$/)?.[1])+1;
    if(!sw(d))return 0;
    if(hw)return Number(text)+1;
    const n=Number(text.match(/(\d+)$/)?.[1]);return /fiber|fibre/i.test(kind)&&n<=4?d.n+n:n
   };
   const p=socket(a,0),q=socket(b,1);
-  if(!a||!b||a===b||!ports(a).includes(p)||!ports(b).includes(q)||ptype(a,p)!==ptype(b,q)||p===-1&&sw(a)===sw(b)||l.edges.some(e=>hit(e,a.id,p)||hit(e,b.id,q))){warnings.push('Линия '+(i+1)+' пропущена. Проверьте узлы и порты.');continue}
-  l.edges.push({a:a.id,p,b:b.id,q,k:ptype(a,p)})
+  if(!a||!b||a===b||!ports(a).includes(p)||!ports(b).includes(q)||ptype(a,p,v)!==ptype(b,q,v)||p===-1&&managed(a)===managed(b)||l.edges.some(e=>hit(e,a.id,p)||hit(e,b.id,q))){warnings.push('Линия '+(i+1)+' пропущена. Проверьте узлы и порты.');continue}
+  l.edges.push({a:a.id,p,b:b.id,q,k:ptype(a,p,v)})
  }
- warnings.unshift('Сверьте номера и типы портов. '+(hw?'Использована нумерация интерфейсов по индексу с нуля.':'Номер Ethernet взят из конца имени интерфейса.')+' Конфигурации коммутаторов, VLAN, графика и задания не переносились.');
- return {lab:validate(l),initial:cp(l),vendor:v,warnings}
+ warnings.unshift('Сверьте номера и типы портов. '+(hw?'Использована нумерация интерфейсов по индексу с нуля.':'Номер Ethernet взят из конца имени интерфейса.')+' Конфигурации сетевых устройств, VLAN, графика и задания не переносились.');
+ return {lab:validate(l,v),initial:cp(l),vendor:v,warnings}
 }
 async function importFile(file){
  if(!file)return;
@@ -712,7 +1392,7 @@ async function importFile(file){
   const bytes=new Uint8Array(await file.arrayBuffer()),str=new TextDecoder(bytes[0]===255||bytes[1]===0?'utf-16le':bytes[0]===254?'utf-16be':'utf-8').decode(bytes).trim();
   if(str.startsWith('{')){
    const s=JSON.parse(str);if(s.format!=='NSCP-1'||!['c','h'].includes(s.vendor))throw Error('Неизвестный формат проекта NSCP.');
-   incoming={lab:validate(s.lab),initial:validate(s.initial),vendor:s.vendor,warnings:[]}
+   incoming={lab:validate(s.lab,s.vendor),initial:validate(s.initial,s.vendor),vendor:s.vendor,warnings:[]}
   }else if(str.startsWith('<'))incoming=parseScheme(str,file.name.replace(/\.[^.]+$/,'')||'Импорт');
   else throw Error('Это двоичный или неизвестный формат. Для Cisco нужен доступный XML со схемой NETWORK, для eNSP — текстовый .topo.');
   const {lab:l,vendor:v,warnings}=incoming;
@@ -728,12 +1408,12 @@ function download(taskOnly=false,v=vendor){
 
 
 function switchProject(v,l,start){
- if(lab)persist();vendor=v;lab=l;initial=start||cp(lab);past=[];future=[];sessions={};termId=sel=pending=null;mode='map';tool='select';expanded=-1;showWires=true;closeModal();closeSide();render();fit()
+ $('#toast').classList.remove('on');if(lab)persist();vendor=v;lab=l;initial=start||cp(lab);past=[];future=[];sessions={};termId=sel=pending=null;mode='map';tool='select';expanded=-1;showWires=true;closeModal();closeSide();render();fit()
 }
 function projectMenu(){
  const line=(id,ic,title,sub)=>`<button data-act="${id}" class="menuitem">${I(ic,22)}<span><b>${title}</b><small>${sub}</small></span></button>`;
  modal('Проект · '+vendors[vendor],`<div class="rename">${field('Название топологии',input('projname',lab.title,90))+btn('rename','Check','Переименовать','','primary')}</div>
- ${line('new','FilePlus2','Новая топология','Начать с пустого поля')+line('demo','GraduationCap','Офисная сеть','Открыть учебный пример с двумя VLAN')+line('import','Upload','Импорт топологии','NSCP, XML Packet Tracer или .topo eNSP')+line('save','Download','Скачать проект','Текущая попытка и стартовое состояние')+line('student','ClipboardCheck','Скачать задание','Только стартовое состояние с критериями')}<div id="error"></div>`)
+ ${line('new','FilePlus2','Новая топология','Начать с пустого поля')+line('labs','BookOpen','Лабораторные','Маршрутизация, DHCP, Wi-Fi и провайдер')+line('demo','GraduationCap','Офисная сеть','Открыть учебный пример с двумя VLAN')+line('import','Upload','Импорт топологии','NSCP, XML Packet Tracer или .topo eNSP')+line('save','Download','Скачать проект','Текущая попытка и стартовое состояние')+line('student','ClipboardCheck','Скачать задание','Только стартовое состояние с критериями')}<div id="error"></div>`)
 }
 let confirmAction=null;
 function ask(title,txt,fn,ok='Продолжить',backup=false){
@@ -742,7 +1422,7 @@ function ask(title,txt,fn,ok='Продолжить',backup=false){
 }
 function addDevice(kind,n,x,y){
  if(lab.nodes.length>=100)return notify('В этой версии до 100 устройств на схеме.');
- remember();let prefix={pc:'PC',book:'Laptop',srv:'Server',sw:'SW'}[kind],i=1;
+ remember();let prefix={pc:'PC',book:'Laptop',srv:'Server',sw:'SW',rt:'R',isp:'ISP',ac:vendor==='c'?'WLC':'AC',ap:'AP'}[kind],i=1;
  while(lab.nodes.some(d=>d.name===prefix+i))i++;
  if(!Number.isFinite(x)){
   x=focusX-pan.x/scale;y=focusY-pan.y/scale;
@@ -758,17 +1438,19 @@ let configuring;
 function showDevice(d,portsOnly=false){
  if(!d)return;
  sel=configuring=d.id;
+ if(router(d)&&!portsOnly)return routerWindow(d);
  const options=ports(d).filter(p=>!portsOnly||ptype(d,p)===tool);
  const jackList=options.map(p=>{
   const edge=edgeAt(d.id,p),c=pcfg(d,p);
-  const info=edge?'↔ '+other(edge,d.id)[0].name+' '+port(...other(edge,d.id)):p===-1?'COM':p===0?'RJ-45':(p>d.n?'SFP':'RJ-45')+' · '+(!c.up?'Down':c.mode==='access'?'VLAN '+c.vlan:'Trunk');
+  const info=edge?'↔ '+other(edge,d.id)[0].name+' '+port(...other(edge,d.id)):p===-1?'COM':p===0?'RJ-45':router(d)?(ptype(d,p)==='fo'?'SFP':'RJ-45')+' · '+(c.ip||'Без IP'):(p>d.n?'SFP':'RJ-45')+' · '+(!c.up?'Down':c.mode==='access'?'VLAN '+c.vlan:'Trunk');
   return `<button data-jack="${d.id},${p}" class="portchoice"><i class="status ${!edge?'off':!enabled(edge)?'bad':''}"></i><b>${port(d,p)}</b><small>${esc(info)}</small></button>`
  }).join('');
- modal(d.name+' · '+model(d),`${portsOnly?'<p>Выберите порт для кабеля «'+cables[tool]+'».</p>':`<div class="devicehero">${art(d)}<div>${btn('terminal','SquareTerminal','Открыть консоль','Консоль','border')} ${btn('delete','Trash2','Удалить устройство','','danger')}</div></div><div class="fields">${field('Имя устройства',input('devname',d.name),sw(d))}${sw(d)?'':field('IPv4 / префикс',input('address',d.ip?d.ip+'/'+d.bits:'',18,'placeholder="192.168.1.10/24"'))}</div><div id="error"></div><h3>Интерфейсы</h3>`}
- <div class="portgrid">${jackList||'<p>Нет подходящих портов.</p>'}</div>`,portsOnly?secondary:secondary+primary('applydev','Применить','Check'),'broad')
+ modal(d.name+' · '+model(d),`${portsOnly?'<p>Выберите порт для кабеля «'+cables[tool]+'».</p>':`<div class="devicehero">${art(d)}<div>${btn('terminal','SquareTerminal','Открыть консоль','Консоль','border')} ${btn('delete','Trash2','Удалить устройство','','danger')}</div></div><div class="fields">${deviceSettings(d)}</div><div id="error"></div><h3>Интерфейсы</h3>`}
+ <div class="portgrid">${jackList||'<p>Нет подходящих портов.</p>'}</div>`,portsOnly?secondary:secondary+primary('applydev','Применить','Check'),'broad');syncSettings()
 }
 function applyDevice(){
  const d=device(configuring),name=val('devname'),addr=val('address'),[ip,prefix='24',...extra]=addr.split('/'),bits=+prefix;
+ if(!sw(d))return updateHost(d,name);
  if(!validName(name,d))return error('Укажите уникальное имя без пробелов.');
  if(addr&&(!validIP(ip,bits)||extra.length))return error('Проверьте адрес и длину префикса от 1 до 30.');
  remember();d.name=name;if(!sw(d)){d.ip=ip;d.bits=bits}
@@ -785,22 +1467,22 @@ let inspectedEdge;
 function inspectEdge(i){
  const e=lab.edges[i];if(!e)return;
  inspectedEdge=i;
- const a=device(e.a),b=device(e.b),cli=e.k==='co'?(sw(a)?a:b):null;
+ const a=device(e.a),b=device(e.b),cli=e.k==='co'?(managed(a)?a:b):null;
  modal(cables[e.k],`<div class="wireinfo">${plug(e.k)} <b>${esc(a.name)} · ${port(a,e.p)}</b> ↔ <b>${esc(b.name)} · ${port(b,e.q)}</b></div><p>${enabled(e)?'Физическое соединение активно.':'Проверьте, включены ли оба порта.'}</p>`,btn('cut','Unplug','Отсоединить кабель','Отсоединить','danger')+(cli?`<button class="btn primary" data-cli="${cli.id}">${I('SquareTerminal')} Консоль</button>`:secondary))
 }
 function pickPort(id,p){
  const d=device(id);if(!d)return;const k=ptype(d,p),existing=edgeAt(id,p);
  if(existing){if(pending)return notify('Порт занят. Выберите свободный разъём.');return inspectEdge(lab.edges.indexOf(existing))}
- if(!pending&&p===-1&&sw(d)&&tool!=='co'){
+ if(!pending&&p===-1&&managed(d)&&tool!=='co'){
   modal('Консоль '+d.name,'<p>Откройте встроенный терминал или выберите консольный кабель и подключите его к порту RS-232 компьютера.</p>',btn('startco','Cable','Подключить кабель','Кабель','border',`data-id="${id}"`)+`<button class="btn primary" data-cli="${id}">${I('SquareTerminal')} Открыть CLI</button>`);return
  }
  if(cables[tool]&&tool!==k)return notify('Кабель несовместим. Нужен другой тип порта.');
  if(!pending){pending={id,p};tool=k;sel=id;closeModal();showWires=true;closeSide();render();return}
  if(pending.id===id&&pending.p===p){cancelWire();return}
- if(pending.id===id||k==='co'&&sw(device(pending.id))===sw(d))return notify('Выберите совместимый порт другого устройства.');
+ if(pending.id===id||k==='co'&&managed(device(pending.id))===managed(d))return notify('Выберите совместимый порт другого устройства.');
  if(edgeAt(pending.id,pending.p))return cancelWire();
  remember();const e={a:pending.id,p:pending.p,b:id,q:p,k};lab.edges.push(e);cancelWire();
- if(k==='co')openTerm(sw(d)?id:e.a);else notify('Соединено · '+device(e.a).name+' ↔ '+d.name)
+ if(k==='co')openTerm(managed(d)?id:e.a);else notify('Соединено · '+device(e.a).name+' ↔ '+d.name)
 }
 function cancelWire(){
  pending=null;tool='select';sel=null;closeModal();render()
@@ -810,7 +1492,7 @@ function helpModal(){
  <b>2. Подключите порты</b><p>Выберите кабель и два устройства или нажмите два разъёма в физическом виде. Синий кабель соединяет RJ-45, оранжевый — SFP. Для консоли соедините RS-232 компьютера с Console. Esc отменяет подключение.</p>
  <b>3. Настройте сеть</b><p>Клик по узлу открывает параметры, двойной клик — CLI. Введите ? для справки. На ПК доступен ping. Колесо меняет масштаб, свободное поле можно перетаскивать.</p>
  <b>4. Создайте лабораторную</b><p>Добавьте этапы в конструкторе, назначьте баллы и сохраните старт. В меню папки скачайте задание. Ученик откроет его через импорт.</p>
- <b>Границы симуляции</b><p>Реализована часть команд IOS и VRP, прямые соединения и упрощённая коммутация L2. Проверка связи моделируется в общей IPv4-подсети. Нет маршрутизации, STP и полной эмуляции ОС. Панели схематические. Автосохранение хранит по одной работе на производителя в этом браузере.</p></div>`,primary('close','Понятно'))
+ <b>Границы симуляции</b><p>В «Лабораторных» доступны маршрутизация, OSPFv2 внутри одной области, DHCP и Wi-Fi. Нажмите маршрутизатор для настройки портов, маршрутов и пулов. Радиосеть работает в сегменте точки доступа, без расчёта покрытия. Провайдер моделируется локально. Поддерживается часть команд IOS и VRP. Панели учебные, без эмуляции ОС. Автосохранение хранит по одной работе на производителя в этом браузере.</p></div>`,primary('close','Понятно'))
 }
 let drag=null,clickTimer;
 const position=e=>{
@@ -825,6 +1507,8 @@ function panel(which){
  else{document.body.classList.toggle('no'+which);transform()}
 }
 const act={
+ applyrouter:applyRouter,addr:()=>$('#staticlist').insertAdjacentHTML('beforeend',staticRow()),addpool:()=>$('#poollist').insertAdjacentHTML('beforeend',poolRow()),rmrow:el=>el.closest('.rstatic,.rpool').remove(),
+ ping:testConnection,runping:runPing,labs:labMenu,branch:()=>openLesson('branch'),wifi:()=>openLesson('wifi'),
  map:()=>switchMode('map'),physical:()=>switchMode('physical'),project:projectMenu,help:helpModal,close:closeModal,
  left:()=>panel('left'),right:()=>panel('right'),
  save:()=>{download();closeModal()},backupcurrent:()=>download(),backup:()=>download(false,incoming?.vendor),
@@ -863,7 +1547,7 @@ document.addEventListener('click',e=>{
 });
 $('#palette').addEventListener('dragstart',e=>{const item=e.target.closest('[data-add]');if(item)e.dataTransfer.setData('application/x-nscp',item.dataset.add)});
 $('#canvas').ondragover=e=>e.preventDefault();
-$('#canvas').ondrop=e=>{e.preventDefault();const str=e.dataTransfer.getData('application/x-nscp');if(!/^(sw,(24|48)|(pc|srv|book),0)$/.test(str))return;const [k,n]=str.split(',');addDevice(k,+n,...(mode==='map'?position(e):[]))};
+$('#canvas').ondrop=e=>{e.preventDefault();const str=e.dataTransfer.getData('application/x-nscp');if(!/^(sw,(24|48)|rt,[23]|(pc|srv|book|isp|ac|ap),0)$/.test(str))return;const [k,n]=str.split(',');addDevice(k,+n,...(mode==='map'?position(e):[]))};
 $('#canvas').addEventListener('wheel',e=>{if(e.target.closest('#term'))return;e.preventDefault();changeZoom(e.deltaY>0?.92:1.087)},{passive:false});
 let lastClick={};
 $('#canvas').addEventListener('pointerdown',e=>{
