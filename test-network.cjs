@@ -13,7 +13,7 @@ const url=process.env.NSCP_TEST_URL||pathToFileURL(path.resolve('docs/index.html
  const lab=async name=>{await act('labs');await act(name);await act('confirm')};
  const validate=async()=>assert.equal(await ev('!!validate(JSON.parse(JSON.stringify(lab)))'),true);
  try{
-  await page.goto(url);await ev('document.fonts.ready');
+  await page.goto(url+'#editor');await ev('document.fonts.ready');
   await shot('01-Cisco');await act('labs');await shot('06-Labs');await act('close');
   await lab('branch');await score(35);await validate();await shot('07-Branch');
   assert.equal(await ev('device(3).ip'),'192.168.10.100');assert.equal(await ev('sim.trace(device(3),device(4)).ok'),false);

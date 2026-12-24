@@ -1,0 +1,30 @@
+/* In console mode on a desktop, keep the diagram, assessment and terminal visible together. */
+.term-tabs { display:none }
+@media(min-width:1061px) {
+ #workspace.docked{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:minmax(0,1fr) clamp(166px,24vh,235px);background:#edf5ff;padding:12px;gap:12px}
+ .docked #canvas,.docked #exercise,.docked #term{border:1px solid #bbd5fb;border-radius:16px;box-shadow:0 3px 8px #25416809}
+ .docked #palette,.docked .termtype,.docked #exercise .footbtn,.docked #exercise .sectionhead,.docked #exercise .step small,.docked .sideleft,.docked .sideright{display:none}
+ .docked #canvas{grid-area:1/1}
+ .docked #exercise{grid-area:2/1;width:auto;display:flex!important;overflow:hidden}
+ .docked #exercise .taskScroll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:24px;padding:15px 20px;height:100%;overflow-y:auto}
+ .docked .taskScroll>*{grid-column:1}
+ .docked .taskScroll h1{font-size:17px;margin-bottom:4px}
+ .docked .taskScroll p{font-size:13px;line-height:1.45}
+ .docked .taskScroll .progresshead{margin-top:6px}
+ .docked .taskScroll .progress{margin-top:2px}
+ .docked .taskScroll .meta{margin:5px 0}
+ .docked .taskScroll .steps{grid-column:2;grid-row:1/span 7;overflow-y:auto;max-height:calc(clamp(166px,24vh,235px) - 32px);padding-right:10px}
+ .docked .step button{font-size:13px;padding:8px 0;align-items:center;gap:8px}
+ .docked .complete,.docked .hint{padding:5px;margin-top:3px;font-size:13px;min-height:28px;height:auto}
+ .docked #term{grid-area:1/2/3/3;position:relative;inset:auto;height:auto;min-height:0;display:flex;flex-direction:column;background:white;color:var(--p);padding:0 12px 12px}
+ .docked #term.big{grid-column:1/-1}
+ .docked #term .termhead{background:white;height:58px;padding:0 4px;flex-shrink:0;border-bottom:1px solid #d7e5ff}
+ .docked #term .termhead button{color:var(--p)}
+ .docked #term .termhead button:hover{background:#e9f1ff}
+ .docked #term #termSelect{color:#263e6e;border:1px solid #bfd6ff;background:white}
+ .docked #screen{height:auto;flex:1;color:#f4f8ff;background:#0a1019;min-height:0;border-radius:10px;font-size:13px}
+ .docked .term-tabs{display:flex;gap:6px;flex-shrink:0;overflow-x:auto;padding:11px 0}
+ .docked .term-tabs button{border:1px solid #aad3ff;border-radius:22px;flex:1;min-width:64px;padding:6px 12px;color:#1768c5;font-size:12px;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;display:block}
+ .docked .term-tabs button.active{background:#147ce9;color:#fff;border-color:#147ce9}
+ .docked .term-tabs button:hover:not(.active){background:#e5f2ff}
+}

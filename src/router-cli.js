@@ -74,6 +74,7 @@ function routeCLI(d,s,line){
  if(c&&m==='exec'&&/^(conf|configure) (t|terminal)$/.test(q)||!c&&m==='user'&&/^(sys|system-view)$/.test(q))return go('conf');
  if(q===(c?'exit':'quit'))return go(m==='area'?'ospf':['int','pool','ospf'].includes(m)?'conf':c&&m==='conf'?'exec':'user');
  if(q===(c?'end':'return')&&m!=='user')return go(c?'exec':'user');
+ if(c&&m==='exec'&&q==='disable')return go('user');
  if(c&&m==='exec'&&['write','write memory','copy running-config startup-config'].includes(q)||!c&&q==='save')return persist()?'Сохранено в браузере.':'Скачайте проект для сохранения.';
  if(['user','exec'].includes(m))return bad;
  if(q.startsWith(c?'hostname ':'sysname ')){

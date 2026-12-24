@@ -1,10 +1,10 @@
 {
   "name": "nscp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node test.cjs && node test-network.cjs && node test-routing.cjs"
+    "test": "node test-routing.cjs && node test-datacom.cjs && node test-browser.cjs && node test.cjs && node test-network.cjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

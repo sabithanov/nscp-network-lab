@@ -11,8 +11,8 @@ function modal(title,body,foot='',cls=''){
 function closeModal(){if($('#toast'))document.body.append($('#toast'));if($('#dialog').open)$('#dialog').close()}
 function closeSide(){side='';document.body.dataset.side=side}
 function drawHeader(){
- $('#header').innerHTML=`<div class="headleft"><div class="logo">${logo}<span>NSCP</span></div><i class="sep"></i><button class="project" data-act="project" title="Проекты, импорт и экспорт">${I('FolderClosed',19)}<span>${esc(lab.title)}</span>${I('ChevronDown',16)}</button></div>
- <nav>${btn('map','Network','Топология','Топология',mode==='map'?'on':'')+btn('physical','Server','Физический вид','Физический вид',mode==='physical'?'on':'')}</nav>
+ $('#header').innerHTML=`<div class="headleft"><button class="logo" data-act="datacom" title="Открыть Huawei Datacom" aria-label="К лабораторной Huawei Datacom">${logo}<span>NSCP</span></button><i class="sep"></i><button class="project" data-act="project" title="Проекты, импорт и экспорт">${I('FolderClosed',19)}<span>${esc(lab.title)}</span>${I('ChevronDown',16)}</button></div>
+ <nav>${btn('datacom','FlaskConical','Вернуться в Huawei Datacom','eNSP')+btn('map','Network','Топология','Топология',mode==='map'?'on':'')+btn('physical','Server','Физический вид','Физический вид',mode==='physical'?'on':'')}</nav>
  <div class="headright">${btn('labs','GraduationCap','Лабораторные','<span>Лабораторные</span>','on labbtn')+btn('help','CircleHelp','Как работать')+btn('terminal','SquareTerminal','Консоль','<span>Консоль</span>','border')+btn('save','Save','Сохранить проект на компьютер','<span>Сохранить</span>','primary')}</div>`
 }
 function drawPalette(){
@@ -79,7 +79,7 @@ function drawWorld(){
  transform()
 }
 function canvasOffset(){
- if(!device(termId)||largeTerm)return 0;
+ if(!device(termId)||largeTerm||window.innerWidth>=1061)return 0;
  const h=$('#canvas').clientHeight;
  return Math.min(465,Math.max(220,h*.48))*.5+4
 }

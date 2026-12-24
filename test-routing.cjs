@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const code=['model','network','router-cli','labs','cli'].map(m=>fs.readFileSync('src/'+m+'.js','utf8')).join('\n');
+const code=require('./cli-code.cjs')+['model','network','router-cli','labs','cli'].map(m=>fs.readFileSync('src/'+m+'.js','utf8')).join('\n');
 const suite=`
 function run(d,lines){
  const s={mode:'user',lines:[]};

@@ -98,6 +98,7 @@ function panel(which){
  else{document.body.classList.toggle('no'+which);transform()}
 }
 const act={
+ datacom:()=>{persist();location.hash='datacom'},
  applyrouter:applyRouter,addr:()=>$('#staticlist').insertAdjacentHTML('beforeend',staticRow()),addpool:()=>$('#poollist').insertAdjacentHTML('beforeend',poolRow()),rmrow:el=>el.closest('.rstatic,.rpool').remove(),
  ping:testConnection,runping:runPing,labs:labMenu,branch:()=>openLesson('branch'),wifi:()=>openLesson('wifi'),
  map:()=>switchMode('map'),physical:()=>switchMode('physical'),project:projectMenu,help:helpModal,close:closeModal,
@@ -163,13 +164,14 @@ function endDrag(e){
  if(moved){persist();drawTools();return}
  if(e.type==='pointercancel')return;
  if(!d){sel=null;drawWorld();drawTools();return}
+ if(device(termId)&&window.innerWidth>=1061){openTerm(d.id);return}
  sel=d.id;drawWorld();drawTools();
  if(lastClick.id===d.id&&performance.now()-lastClick.time<350){lastClick={};openTerm(d.id)}
  else{lastClick={id:d.id,time:performance.now()};clickTimer=setTimeout(()=>showDevice(d),345)}
 }
 $('#canvas').addEventListener('pointerup',endDrag);$('#canvas').addEventListener('pointercancel',endDrag);
 window.addEventListener('keydown',e=>{
- if($('#dialog').open)return;
+ if($('#dialog').open||$('#workspace').inert)return;
  if(e.key==='Escape'){if(termId){act.termclose();return}closeSide();cancelWire();return}
  if(e.target.matches('input,textarea,select'))return;
  if(e.key==='Delete'&&sel)removeDevice();

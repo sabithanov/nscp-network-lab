@@ -30,7 +30,28 @@ function parseVlans(value){
  }
  return [...nums]
 }
+function cliContext(d,s){return {vendor,view:s.mode,sw:sw(d),router:router(d),radio:ap(d)||ctrl(d)}}
 function command(d,s,raw){
+ const ctx=cliContext(d,s);
+ if(raw.trimEnd().endsWith('?'))return completeCommand(raw.trimEnd().slice(0,-1),ctx).hint;
+ const parsed=resolveCommand(raw,ctx);
+ if(parsed.error)return parsed.error;
+ const [line,filter]=parsed.line.split(' | ');
+ const query=line.replace(/^do /,'');
+ const c=vendor==='c';
+ if(query==='show version'||query==='display version')return [model(d),c?'Cisco IOS · учебная модель NSCP':'Huawei VRP · учебная модель NSCP',d.name].join('\n');
+ if(sw(d)&&(query==='save'||['write','write memory','copy running-config startup-config'].includes(query)))return persist()?'Сохранено в браузере.':'Скачайте проект для сохранения.';
+ const result=executeLine(d,s,query==='display this'?'display current-configuration':line);
+ if(query==='display this'&&s.mode==='int'){
+  const section=result.split(/\n(?=interface )/).find(row=>row.split('\n')[0]==='interface '+port(d,s.p));
+  return section||'interface '+port(d,s.p);
+ }
+ if(!filter)return result;
+ const [op,...args]=filter.split(' '),word=args.join(' ').toLowerCase(),rows=result.split('\n'),has=row=>row.toLowerCase().includes(word);
+ if(op==='begin'){const index=rows.findIndex(has);return index<0?'—':rows.slice(index).join('\n')}
+ return rows.filter(row=>has(row)===(op==='include')).join('\n')||'—'
+}
+function executeLine(d,s,raw){
  const c=vendor==='c',line=raw.trim().replace(/\s+/g,' '),q=line.toLowerCase(),m=s.mode;
  const fail='Команда недоступна в этом режиме. Наберите ? для справки.';
  if(q==='?'||q==='help')return help(d);
@@ -108,17 +129,20 @@ function openTerm(id){
 }
 let largeTerm=false;
 function drawTerm(){
- const t=$('#term'),d=device(termId);t.hidden=!d;if(!d){t.innerHTML='';return}
+ const t=$('#term'),d=device(termId);$('#workspace').classList.toggle('docked',!!d);t.hidden=!d;if(!d){t.innerHTML='';return}
  const s=session(d);
  t.classList.toggle('big',largeTerm);
  t.innerHTML=`<div class="termhead">${I('SquareTerminal',20)}<b>Консоль</b><select id="termSelect" aria-label="Устройство">${lab.nodes.map(n=>`<option value="${n.id}" ${n===d?'selected':''}>${esc(n.name)}</option>`).join('')}</select><span class="termtype">${managed(d)?vendor==='c'?'Cisco IOS':'Huawei VRP':'Терминал ПК'} · учебный режим</span><div class="spacer"></div>${btn('termhelp','CircleHelp','Справка')+btn('termexpand',largeTerm?'Shrink':'Expand','Изменить высоту')+btn('termclose','X','Закрыть')}</div>
- <div id="screen"><div class="welcome">${esc(d.name)}   •   ${esc(model(d))}   ·   ? для списка команд</div>${s.lines.map(line=>`<div class="${line.echo?'echo':'response'}">${esc(line.msg)}</div>`).join('')}<div class="cmdline"><span>${esc(promptFor(d,s))}</span><input spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="500" id="cmd" aria-label="Команда"></div></div>`;
+ <div class="term-tabs">${lab.nodes.map(n=>`<button class="${n===d?'active':''}" data-cli="${n.id}" title="${esc(n.name)}">${esc(n.name)}</button>`).join('')}</div>
+ <div id="screen"><div class="welcome">${esc(d.name)}   •   ${esc(model(d))}   ·   Tab для дополнения, ? для подсказок</div>${s.lines.map(line=>`<div class="${line.echo?'echo':'response'}">${esc(line.msg)}</div>`).join('')}<div id="cliHint" role="status" style="color:#8ccaff;white-space:pre-wrap"></div><div class="cmdline"><span>${esc(promptFor(d,s))}</span><input spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="500" id="cmd" aria-label="Команда"></div></div>`;
+ const current=t.querySelector('.term-tabs .active');if(current)current.parentElement.scrollLeft=current.offsetLeft-current.parentElement.clientWidth/2;
  const field=$('#cmd');$('#screen').scrollTop=$('#screen').scrollHeight;
  $('#termSelect').onchange=e=>openTerm(+e.target.value);
  $('#screen').onclick=()=>{if(!getSelection().toString())field.focus()};
  const run=lines=>{
-  for(const line of lines.slice(0,80)){
-   const q=line.trim().slice(0,500);if(!q)continue;
+  if(lines.length>512||lines.some(line=>line.length>500))return notify('Вставляйте до 512 строк по 500 символов за раз.');
+  for(const line of lines){
+   const q=line.trim();if(!q||q.startsWith('!')||q==='#')continue;
    s.history.push(q);s.history=s.history.slice(-100);s.pos=s.history.length;
    s.lines.push({echo:true,msg:promptFor(d,s)+' '+q});
    const result=command(d,s,q);if(result)s.lines.push({msg:result});
@@ -126,7 +150,15 @@ function drawTerm(){
   }
   render();$('#cmd')?.focus()
  };
+ field.oninput=()=>$('#cliHint').textContent='';
  field.onkeydown=e=>{
+  if(e.key==='Tab'&&!e.shiftKey||e.key==='?'){
+   e.preventDefault();
+   const options=completeCommand(field.value,cliContext(d,s));
+   if(e.key==='Tab')field.value=options.value;
+   $('#cliHint').textContent=e.key==='Tab'&&options.unique?'':options.hint;
+   $('#screen').scrollTop=$('#screen').scrollHeight;return
+  }
   if(e.key==='Enter'){e.preventDefault();run([field.value])}
   else if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();s.pos=clamp(s.pos+(e.key==='ArrowUp'?-1:1),0,s.history.length);field.value=s.history[s.pos]||''}
   else if(e.ctrlKey&&e.key==='z'){e.preventDefault();run([vendor==='c'?'end':'return'])}

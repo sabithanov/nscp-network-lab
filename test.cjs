@@ -14,7 +14,7 @@ const out='test-results/';fs.mkdirSync(out,{recursive:true});const url=pathToFil
  const sel=(s,k)=>page.selectOption('#'+s,String(k)),jack=(n,p)=>click('[data-jack="'+n+','+p+'"]'),node=n=>L('[data-node="'+n+'"]'),cli=n=>click('[data-cli="'+n+'"]');
  const download=async(a,f)=>{const p=page.waitForEvent('download');await act(a);const dl=await p;await dl.saveAs(f);return JSON.parse(fs.readFileSync(f,'utf8'))};
  const upload=async f=>{await act('import');await L('#upload').setInputFiles(f);await page.waitForTimeout(205)};
- await page.goto(url);await ev('document.fonts.ready');
+ await page.goto(url+'#editor');await ev('document.fonts.ready');
  await score(60);await shot('01-Cisco');await act('import');await shot('05-Import');await act('close');
  assert.equal(await ev('ping(device(3),device(4))'),true);assert.equal(await ev('ping(device(5),device(6))'),false);
  await node(2).dblclick();await cmd('enable','show interfaces trunk','configure terminal','interface Gi1/0/25','switchport trunk allowed vlan add 20','end','show interfaces trunk');await score(100);

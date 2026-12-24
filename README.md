@@ -2,11 +2,21 @@
 
 **[Открыть сайт](https://sabithanov.github.io/nscp-network-lab/)** · [Скачать HTML для работы без интернета](https://github.com/sabithanov/nscp-network-lab/raw/refs/heads/main/docs/index.html) · [Примеры](examples/)
 
-Учебная лаборатория сетей Cisco и Huawei на русском языке. Нажмите **«Лабораторные»** или значок академической шапочки вверху. Откройте одну из трёх задач или начните с чистого поля. Прогресс меняется вместе с состоянием сети.
+NSCP открывает лабораторную Huawei Datacom №2 с топологией, восемью вкладками устройств, CLI и автоматической проверкой десяти этапов. Нажмите на нужный коммутатор или маршрутизатор. Для работы с компьютером нажмите на его значок на схеме.
+
+- **[Песочница eNSP](https://sabithanov.github.io/nscp-network-lab/#sandbox)** позволяет менять топологию, подключать кабели, создавать свои экзамены и работать с VRP через виртуальную консоль.
+- **[Cisco](https://sabithanov.github.io/nscp-network-lab/#cisco)** и **[Huawei](https://sabithanov.github.io/nscp-network-lab/#huawei)** открывают редактор NSCP. Нажмите «Лабораторные» или значок академической шапочки. Двойной щелчок по устройству открывает консоль. Кнопка «eNSP» возвращает к Datacom.
+- **[Справочник CLI с примерами](CLI.md)** объясняет короткие формы. В режиме тренировки нажмите Tab для автодополнения или `?` для вариантов продолжения. Вставка нескольких строк запускает весь блок.
+
+![Huawei Datacom и командная строка](screens/12-CLI.png)
+
+В режиме Datacom поддержаны учебные сценарии VLAN, MSTP, LACP, VRRP, OSPF, RIP, DHCP, ACL, NAT и параметров удалённого доступа. Протоколы, интерфейсы, служебные команды, передача файлов и работа контроллера моделируются в ограниченном объёме. Реальные прошивки IOS и VRP не запускаются. Не вводите настоящие пароли. Наборы команд различаются между моделями, редактором NSCP и лабораторией Datacom. Состояние этих проектов сохраняется раздельно.
+
+Модуль datacom основан на [Huawei eNSP Simulator](https://github.com/sabithanov/huawei-ensp-simulator/tree/a6fd218f7b5ad95bb3fb4c3c6d5476dc6c85ba07). Учебный сценарий следует [Final Laboratory](https://github.com/Kaiyrkhan/Huawei-Datacom_eNSP/blob/main/Final_Laboratory.md). Для NSCP изменены обработка CLI, работа с конфигурацией, подсказки, ввод блоков команд, мобильное отображение и локальное хранение.
+
+## Лабораторные в редакторе Cisco / Huawei
 
 ![Топология с провайдером и Wi-Fi](screens/10-Wireless.png)
-
-## Что можно попробовать
 
 | Лабораторная | Начальный результат | Практика |
 | --- | --- | --- |
@@ -100,11 +110,12 @@ display ip routing-table
 
 ```powershell
 npm.cmd ci
+npm.cmd ci --prefix datacom
 npm.cmd run build
 npm.cmd test
 ```
 
-Сборка обновляет docs/index.html для GitHub Pages и создаёт идентичный локальный NSCP.html. Тесты открывают docs/index.html и записывают файлы в test-results. Эталонные снимки из screens сохраняются. Перечень зависимостей зафиксирован в package-lock.json. Встроенные шрифты Manrope, IBM Plex Mono и иконки Lucide сопровождаются текстами лицензий внутри HTML.
+Сборка обновляет docs/index.html для GitHub Pages и создаёт идентичный локальный NSCP.html. Тесты открывают docs/index.html и записывают файлы в test-results. Эталонные снимки из screens сохраняются. Тест test-datacom.cjs выполняет лабораторную через CLI и проверяет однозначные сокращения. test-browser.cjs повторяет работу в Chrome. Версии зависимостей указаны в package-lock.json и datacom/package-lock.json. Встроенные шрифты Manrope, IBM Plex Mono и иконки Lucide сопровождаются текстами лицензий внутри HTML.
 
 ## Публикация
 
