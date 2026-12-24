@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+playwright-report/
+coverage/
+*.log
+*.bak
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+NSCP.html
